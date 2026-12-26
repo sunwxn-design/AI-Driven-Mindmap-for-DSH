@@ -1,12 +1,16 @@
+[English](README.en.md) | **简体中文**
+
 # 脑图插件（@local/mindmap）
 
 DSH 右侧边栏里的卡片看板：卡片带标题与内容，卡片之间连线，颜色可改；Agent 通过 `mindmap` 工具读写同一份脑图，双方改动实时互通。
 
 ## 安装
 
-推荐：让 DSH 的 `plugin_manager` 用 `install_bundle` 安装本目录（本地 bundle，target 填本目录绝对路径），或走 **Plugins → Add plugin** 选本地目录。
+推荐：让 DSH 的 `plugin_manager` 用 `install_bundle` 安装 `mindmap/` 目录（本地 bundle，target 填 `mindmap/` 的绝对路径），或走 **Plugins → Add plugin** 选 `mindmap/` 目录。
 
-没有 plugin_manager 时的兜底：`node install.mjs [--profile 名字]`。脚本把本目录链接（不行就复制）进 profile 的 `node_modules/@local/mindmap`，在 `cordis.patch.yml` 追加 insert 行，并把 `maps/` 里的脑图以不覆盖方式导入 `$DSH_HOME/mindmaps`。安装后重载 DSH 窗口即可。
+没有 plugin_manager 时的兜底：`node mindmap/install.mjs [--profile 名字]`。脚本把本目录链接（不行就复制）进 profile 的 `node_modules/@local/mindmap`，在 `cordis.patch.yml` 追加 insert 行，并把 `maps/` 里的脑图以不覆盖方式导入 `$DSH_HOME/mindmaps`。安装后重载 DSH 窗口即可。
+
+附带的示例脑图（`main`、`map-1`）在 `mindmap/maps/` 里，用脚本安装时一并导入。
 
 移除：`node mindmap/install.mjs --remove`。
 
