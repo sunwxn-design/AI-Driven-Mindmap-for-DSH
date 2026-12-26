@@ -1,0 +1,6 @@
+# Mind map bundle patch: one row owns both halves.
+#   index.js  — the host: shared document, its JSON store, the mindmap tool, two routes.
+#   client.js — the browser: the right-sidebar tab type and the card board.
+- insert:
+    - id: mindmap
+      name: '@local/mindmap'

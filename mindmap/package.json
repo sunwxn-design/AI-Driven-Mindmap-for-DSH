@@ -1,0 +1,34 @@
+{
+  "name": "@local/mindmap",
+  "version": "1.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Mind map board in the right sidebar: dark by default, adjustable font size, big-text mode, cards with links, marquee selection, undo, snapping guides, align/distribute and multiple maps, shared live with the agent.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "maps/*.json",
+    "install.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node scripts/test-host.mjs && node scripts/test-client.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}

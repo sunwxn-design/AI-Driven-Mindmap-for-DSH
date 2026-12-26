@@ -1,0 +1,912 @@
+{
+  "version": 1,
+  "map": "map-1",
+  "revision": 1157,
+  "cards": [
+    {
+      "id": "c4snsls0rv",
+      "title": "图像",
+      "content": "",
+      "color": "amber",
+      "x": -360,
+      "y": 168
+    },
+    {
+      "id": "c4t6lhttun",
+      "title": "形貌参数",
+      "content": "颗粒的，裂纹的",
+      "color": "rose",
+      "x": 816,
+      "y": 168
+    },
+    {
+      "id": "c4tw3pg3l1",
+      "title": "形参的下游用法",
+      "content": "通过纯视觉能推导出来这些信息吗，是否有必要",
+      "color": "sky",
+      "x": 1104,
+      "y": 168
+    },
+    {
+      "id": "c4vyn4tzie",
+      "title": "人工标注",
+      "content": "",
+      "color": "slate",
+      "x": -72,
+      "y": 168
+    },
+    {
+      "id": "c4w5osnl0z",
+      "title": "数据集",
+      "content": "",
+      "color": "slate",
+      "x": 216,
+      "y": 168
+    },
+    {
+      "id": "c4wmgbi8bs",
+      "title": "图像模型训练+推理",
+      "content": "",
+      "color": "slate",
+      "x": 528,
+      "y": 168
+    },
+    {
+      "id": "c50wl6eadj",
+      "title": "顶视SEM",
+      "content": "无内部信息，成本低速度快；只能看表面开口裂纹（可见=已开口）。\n顶视同颗粒跨循环只有 in situ SEM 能做到；ex-situ 每个循环点牺牲一颗电芯、统计匹配。\n可见性含标签信息：用连续量（开口宽度/密度/取向），别用二值可见性。",
+      "color": "amber",
+      "x": -792,
+      "y": 48
+    },
+    {
+      "id": "c5218xno8p",
+      "title": "FIB-SEM",
+      "content": "有断层；连续断层→3D。破坏性、成本高、慢；z向分辨率劣于x-y（各向异性）；有束损伤/红沉积/漂移。\n推荐 Xe PFIB slice-and-view；样品树脂嵌样+Pt/C保护+参考标记；2D截面分钟-小时级，3D体要更久（先机试估）。\n互补：lab X-ray nano-CT 50 nm体素（https://doi.org/10.1038/s41565-022-01081-9）。",
+      "color": "amber",
+      "x": -792,
+      "y": 216
+    },
+    {
+      "id": "c7o165pikx",
+      "title": "人工标注存在模糊性",
+      "content": "",
+      "color": "violet",
+      "x": 43.99999999999999,
+      "y": 639
+    },
+    {
+      "id": "c7txfr2z2z",
+      "title": "人工标注-模型推理-形貌参数的误差传导",
+      "content": "",
+      "color": "violet",
+      "x": 1048,
+      "y": 461.81249999999994
+    },
+    {
+      "id": "c841y4307g",
+      "title": "颗粒、裂纹识别 基准测试",
+      "content": "哪个模型评分高，为什么\n分高=对不确定性鲁棒+适配这个应用场景",
+      "color": "emerald",
+      "x": 784,
+      "y": 646.8285546383553
+    },
+    {
+      "id": "c86ihxyeux",
+      "title": "预测工况/工艺等？",
+      "content": "通过二级回归/分类模型进行处理",
+      "color": "sky",
+      "x": 1392,
+      "y": -267
+    },
+    {
+      "id": "c8u8c6xuon",
+      "title": "截面颗粒判定问题",
+      "content": "参考counting small paticles那个文章",
+      "color": "violet",
+      "x": 44.00000000000001,
+      "y": 462
+    },
+    {
+      "id": "c8vrmovk6p",
+      "title": "实验：计数规则+判定阈值+标注抖动→影响形参",
+      "content": "体系NCM 811\n手段 FIB-SEM 单张截面图",
+      "color": "emerald",
+      "x": 448,
+      "y": 646.8285546383553
+    },
+    {
+      "id": "c93upehi2z",
+      "title": "颗粒级匹配 三维重建技术",
+      "content": "推荐：Xe PFIB-SEM slice-and-view（树脂嵌样+Pt/C保护+参考标记+自动切片+最小二乘配准）；综述先例体素 5×6.27×10 nm、5×5×15 µm³/200层；z向差、各向异性要报告（https://doi.org/10.3390/ma16175808）。\n互补：lab X-ray nano-CT 50 nm体素、无损、同颗粒前后（https://doi.org/10.1038/s41565-022-01081-9）。\n分割：截面三分类（TG/GB-early/GB-late）+ hairline/open gap 规则；DINOv3+LoRA（https://arxiv.org/abs/2608.27162）；3D U-Net+合成电极（https://doi.org/10.1038/s41467-021-26480-9）。",
+      "color": "violet",
+      "x": 44,
+      "y": 816
+    },
+    {
+      "id": "c962e6ho2x",
+      "title": "泄露问题",
+      "content": "测试集绝对不能泄露\n还必须考虑批次泄露",
+      "color": "violet",
+      "x": 784,
+      "y": 461.8125
+    },
+    {
+      "id": "c98zd45ljm",
+      "title": "误差传导实验",
+      "content": "",
+      "color": "emerald",
+      "x": 1392,
+      "y": 816
+    },
+    {
+      "id": "c9ahbwgc4x",
+      "title": "误差可控/不可控",
+      "content": "不可控：应该推广无监督学习、合成数据训练、少样本学习等方法，减少人工的不确定性\n可控：强调专家的重要性，多拉专家来标图",
+      "color": "violet",
+      "x": 1683.365940867976,
+      "y": 816
+    },
+    {
+      "id": "c9gg9phe93",
+      "title": "颗粒+孔隙识别→求解器生成裂纹",
+      "content": "角色=P3 合成配对（预训练/增广），无人工标注但要算力。\n可用：立体学GAN（https://doi.org/10.1038/s43246-024-00728-5）或相场/力学仿真；渲染顶视+虚拟截面。\n必做：与真实P1配对比 sim-to-real；生成器与成像独立，否则“把答案写进生成规则”。",
+      "color": "slate",
+      "x": 490.1913822403891,
+      "y": 2202.9063149260073
+    },
+    {
+      "id": "c9mxe94eea",
+      "title": "语义分割模型",
+      "content": "The fucking Unet",
+      "color": "slate",
+      "x": -476,
+      "y": -536.4849040967825
+    },
+    {
+      "id": "c9n28vnwl3",
+      "title": "实例分割模型",
+      "content": "Mark-R CNN",
+      "color": "slate",
+      "x": -476,
+      "y": -365.48490409678254
+    },
+    {
+      "id": "cayh6s87ed",
+      "title": "输入给battfailscholar",
+      "content": "",
+      "color": "sky",
+      "x": 1392,
+      "y": 168.00000000000003
+    },
+    {
+      "id": "ccursibl1m",
+      "title": "更多or更少的中间量化环节",
+      "content": "中间环节=LLT。取舍：量化降信息但可解释、省样本；原始图信息全但可解释差、虚假相关风险高。\n判据不是“可解释”，是固定N下下游提升 + 降维是否保住判别方向（I(Y;X|Z)=0 / SDR维度）。\n候选：形状、表面裂纹、晶粒纹理、曲率、学习编码；z 由 PCA/PLS/稀疏SIR 得到（k=3-8）。",
+      "color": "violet",
+      "x": 552,
+      "y": -192
+    },
+    {
+      "id": "cdsek3rgft",
+      "title": "性能参数/指标",
+      "content": "",
+      "color": "slate",
+      "x": 2135.588433680454,
+      "y": 366
+    },
+    {
+      "id": "cdsksw5je4",
+      "title": "失效模式",
+      "content": "",
+      "color": "slate",
+      "x": 2423.588433680454,
+      "y": 366
+    },
+    {
+      "id": "cdsq7q84ck",
+      "title": "失效机制",
+      "content": "",
+      "color": "slate",
+      "x": 2711.588433680454,
+      "y": 366
+    },
+    {
+      "id": "ce2h3tl29r",
+      "title": "小样本：量化后比不处理更准",
+      "content": "-----------------------\nhttps://arxiv.org/abs/2512.21315\n训练样本数有限时，一定存在一种“先处理再判断”的做法，比不处理更准。 而且增益随三件事变化：类间可分性、样本量、类别比例。样本越多，增益越小，最后归零。所以中间环节更多是在用先验换样本；在样本不足时，这样换是划算的。",
+      "color": "violet",
+      "x": 816,
+      "y": -342
+    },
+    {
+      "id": "co8hmp39ep",
+      "title": "找最高效的Low-Level Tasks",
+      "content": "LLT=主任务前的中间处理/表示；任意有限N存在提升准确率的预处理，N增大增益归零（ICLR 2026 https://arxiv.org/abs/2512.21315）。\n流程：候选表 → N=25/50/100/300/1000 → raw vs z vs LLT-embedding → 谁在哪个N赢。\n监督：SDR维度检验、条件独立 I(Y;X|Z)=0（残差增益/HSIC）、线性探针+控制任务。\nLLT拟合/选择全放CV折内，test不参与选择。",
+      "color": "violet",
+      "x": 1188,
+      "y": -686.4849040967825
+    },
+    {
+      "id": "cpywm13uw1",
+      "title": "用形貌参数来描述电池有没有把特征正确的传下去？",
+      "content": "形参链=图像→形参向量的降维；要回答“有没有保住判别方向”。\n流程：① 选 z（PCA/PLS/稀疏SIR，k=3-8，折内拟合）② 条件独立 I(Y;X|Z)=0（残差增益/HSIC）③ SDR维度检验 ④ 探针+控制任务 ⑤ N曲线。\n外部→内部：Y=内部裂纹参数，X=表面形貌，z=低层形参；I(Y;X|Z)≈0 则 z 是充分接口。",
+      "color": "violet",
+      "x": 1188,
+      "y": -513
+    },
+    {
+      "id": "cc9rqb1gx8",
+      "title": "“开裂预测”",
+      "content": "两条线共用一个底账：同颗粒配对（外↔内）+ 循环纵向（裂纹-圈数）。\n① 时序：三层采集 = 顶视（大N，仅表面）/ 牺牲电芯截面队列（2D内部Y）/ 同颗粒纵向（in situ FIB-SEM 或 operando XCT，金标）。\n② 空间：表面形貌 → 截面/3D裂纹参数；P1 同颗粒配对（金标 n 几十）+ P3 合成预训练 + P2 非配对仅分布级。\n③ 3D：Xe PFIB slice-and-view + lab nano-CT 50 nm 互补。\n文献：Cadiou 2022 https://arxiv.org/abs/2208.00878 ；裂纹量化 https://arxiv.org/abs/2608.27162 ；FIB综述 https://doi.org/10.3390/ma16175808",
+      "color": "violet",
+      "x": -1177.8581140307672,
+      "y": 2029.1493029418725
+    },
+    {
+      "id": "cca5wsnzeg",
+      "title": "时间尺度：体系+工况→不拆解电池预测开裂情况",
+      "content": "时间轴=cycle + 累计Ah + 电压窗 + C-rate + 温度（裂纹随电压非线性：https://doi.org/10.1039/d5eb00008d ；GREAT矩阵：https://doi.org/10.1038/s41529-022-00255-z）。\n三层：顶视 / 牺牲电芯截面队列 / 同颗粒纵向（in situ FIB-SEM或operando XCT）。\n循环点 0,1,2,3,5,8,12,20,35,50,80,120,200 + pristine + calendar 对照。\n标签：连续量（面积分数/宽度/骨架长/迂曲度/深度/接表面）；onset=首次过阈值，离散时间生存分析。\n未循环1/3颗粒已有缺陷：https://doi.org/10.1002/aenm.202002655 ；裂纹最初几圈即出现：Cadiou 2022。",
+      "color": "slate",
+      "x": -865.0596149354783,
+      "y": 2127.9063149260073
+    },
+    {
+      "id": "ccagyhs5wz",
+      "title": "空间尺度：不做FIB-SEM知颗粒内部开裂情况",
+      "content": "X（外部）：粒径/球形度/粗糙度、表面开口裂纹（长度密度/宽度/取向/连通）、表面一次晶粒与晶界密度、曲率、纹理、近隔膜位置、压实密度。\nY（内部）：裂纹面积分数（TG/GB-early/GB-late）、宽度、骨架长、迂曲度、取向、连通性、深度、是否接表面。\n证据：单颗粒内微裂纹多的子区表面退化更重（https://doi.org/10.1038/s41467-020-18278-y）；低分辨可见缺陷（https://doi.org/10.1002/aenm.202002655）。\n配对 P1 顶视→FIB截面（金标 n 几十）/ P3 合成（https://doi.org/10.1038/s43246-024-00728-5）/ P2 非配对仅分布级。\n坑：截面是3D的2D采样；表面非随机平面，Delesse前提不成立。",
+      "color": "slate",
+      "x": -865.0596149354783,
+      "y": 1954.1493029418725
+    },
+    {
+      "id": "ccbky05suv",
+      "title": "开裂时序数据集",
+      "content": "循环圈数-形貌；三层采集：\n① 顶视（ex-situ 每点换电芯，统计匹配；同颗粒跨周期只有 in situ SEM）\n② 牺牲电芯截面队列（FIB 2D，独立颗粒）\n③ 同颗粒3D/纵向（in situ FIB-SEM：Cadiou 2022 每类5-10颗、逐圈切片35-45圈 https://arxiv.org/abs/2208.00878 ；或 operando XCT）\n电芯账本：1颗扣电可切几十-几百颗粒；电芯数=循环点×重复(≥3)+对照，颗粒数不缺，FIB机时是瓶颈。",
+      "color": "slate",
+      "x": -566.9206140307672,
+      "y": 2151.996685447361
+    },
+    {
+      "id": "cce60wnpqf",
+      "title": "GAN风格迁移，上贴图，扩大数据量",
+      "content": "角色=P3 预训练/增广，不替代真实配对金标。\n① 立体学GAN从2D统计生成 NMC811 三维径向晶粒（https://doi.org/10.1038/s43246-024-00728-5）\n② 合成电极→3D U-Net分割（https://doi.org/10.1038/s41467-021-26480-9）\n③ 相场/力学仿真→渲染顶视+虚拟截面→无限配对。\n必查：sim-to-real 域差；生成器与成像独立，别把答案写进生成规则。",
+      "color": "slate",
+      "x": 738.5708561742769,
+      "y": 2202.9063149260073
+    },
+    {
+      "id": "cdt3ynzg6v",
+      "title": "实验成本（材料 + 外包）",
+      "content": "预算（仅材料 + 外包）：· 材料 ¥1,800–3,500（46 颗扣电：811 粉 ~¥150–200/kg、电解液 ~¥29/kg、CR2032 套装 ¥2.5/套、隔膜 ¥200–400/卷、锂片 ¥250–400）；单颗材料 ¥4–6 · 外包 ¥6.6–13.9 万（外校价：FIB-SEM 60–80 h @$84–132/h + nano-CT 60–72 h @$69/h）或 ¥9.6–24.6 万（国内报价，待核）· 合计现金 ¥7–25 万，90%+ 是外包机时；内部 SEM/EDS/XPS/XRD、EIS 不花现金。",
+      "color": "sky",
+      "x": -566.9206140307672,
+      "y": 2686.728095581758
+    },
+    {
+      "id": "cdt3yndz8e",
+      "title": "Low-Level Tasks候选表",
+      "content": "T0 配准/去噪/超分 → T1 表面裂纹分割及参数 → T2 表面晶粒/纹理 → T3 形状 → T4 降维 z (PCA/PLS/稀疏SIR) → T5 学习编码 (DINOv3+LoRA/MAE) → T6 跨模态对比 → T7 顶视→虚拟截面 → T8 配对排序 → T9 合成预训练。\n筛选：N曲线（25/50/100/300/1000）+ 条件独立 I(Y;X|Z)=0 + SDR维度；T4 折内拟合；基线=仅粒径。",
+      "color": "emerald",
+      "x": 1434.0483499677844,
+      "y": 2581.4532149255842
+    },
+    {
+      "id": "cdt3ynm4ml",
+      "title": "PFIB-SEM 操作路线（Xe slice-and-view）",
+      "content": "树脂嵌样 → Pt/C 保护层 → 铣参考标记 → 低流逐层切片+SEM → 自动切片（Auto Slice & View/ATLAS）→ 配准/curtain校正 → 分割（2D/2.5D/3D U-Net）→ 形态学定量（体素/各向异性/不确定度）。\n参考：Materials 2023 综述；Cadiou 2022 https://arxiv.org/abs/2208.00878 ；裂纹量化 https://arxiv.org/abs/2608.27162。",
+      "color": "sky",
+      "x": 552,
+      "y": 891
+    },
+    {
+      "id": "cjvljyfnzt",
+      "title": "形貌学特征",
+      "content": "能看到的文献似乎都不看好这个方向\n----------------\n看得到的几何：粒径/球形度/粗糙度、表面开口裂纹（长度密度、宽度、取向、连通）、表面晶粒与晶界密度、曲率、纹理、压实密度。\n注意：顶视只看得到「已开口、到达表面」的裂纹（有偏样本）；用连续量，别用二值可见性。\n对内部：Goldbach 2023 发现开裂但形状/尺寸可不变 → 外部几何对开裂不敏感；这条通道信息量待测。\n仿真：3D 颗粒模型 + 顶视 SEM 成像算子（SE 逃逸 5–10 nm；15 kV 交互体积约 1.5 µm、5 kV 约 0.24 µm）。",
+      "color": "slate",
+      "x": -50.6079321295166,
+      "y": 1617.2530735157134
+    },
+    {
+      "id": "cjwpenqq3j",
+      "title": "表面化学特征（比如Ni价态）",
+      "content": "Li 2020 nat comm：表面 Ni 价态（软 X 射线 TEY，只探约 5 nm 深）与体相锥孔隙率负相关，像素级 r=-0.509。\n边界：n=1 颗、4.5 V 充电态、静态；测的是孔隙率不是裂纹数 → 只能当机制旁证，不能当预测基线。\n顶视 SEM 本身测不到价态，需要谱学（软 X 射线 / XPS）或 EDS mapping。\n仿真：表面价态＝局部反应程度的表面读数，与内部裂纹同源；要做成可观测输出得加独立成像算子。",
+      "color": "slate",
+      "x": -50.6079321295166,
+      "y": 1797.9849029369861
+    },
+    {
+      "id": "cjx38347gr",
+      "title": "晶体学参数",
+      "content": "目前没看到文献讲这个\n--------------------\n看什么：一次晶粒取向与错配、晶格常数与应变、相结构（层状→尖晶石/岩盐）、织构。\n为什么重要：取向错配产生失配应变，是晶界开裂驱动力之一（Li 2020 FEM）；脱锂时 a/b 收缩 2.1%、c 轴先增后减 3.7%（至 4.5 V，Ryu 数据）。\n怎么测：顶视 SE 看不出，要 EBSD / 同步 XRD；截面 EBSD/TKD 更现实。Li 2020 模型取 ab 面扩散为 c 向的 10 倍。\n仿真：3D Voronoi/Laguerre 晶粒可生成取向，相场/FEM 给应变；真实取向分布要 EBSD 标定。",
+      "color": "slate",
+      "x": -50.92061403076714,
+      "y": 1977.9063149260073
+    },
+    {
+      "id": "cqvgahbwk2",
+      "title": "表面信息mapping SEM/TEM/XPS/XRD...",
+      "content": "",
+      "color": "emerald",
+      "x": 241.07938596923287,
+      "y": 1984.0707149308937
+    },
+    {
+      "id": "cy5h30papz",
+      "title": "裂纹时空预测数据集建立",
+      "content": "电芯循环时序表征+离散的破坏性表征",
+      "color": "emerald",
+      "x": -865.0596149354783,
+      "y": 2297.728095581758
+    },
+    {
+      "id": "cy6rljck49",
+      "title": "循环原位监测",
+      "content": "（记录仿真需要的输入信号）",
+      "color": "slate",
+      "x": -566.9206140307672,
+      "y": 2327.728095581758
+    },
+    {
+      "id": "cy7wq4vl4r",
+      "title": "每个时间点牺牲一批电芯做破坏性检测",
+      "content": "表面信息+内部裂纹情况",
+      "color": "slate",
+      "x": -566.9206140307672,
+      "y": 2507.728095581758
+    },
+    {
+      "id": "cyc1y18qfd",
+      "title": "内部信息 — FIB-SEM / nano-CT",
+      "content": "表征手段（外包）：① 2D FIB 截面 — 看 <50 nm 发丝裂纹、穿晶/晶间判型（24 个截面，约 40 h）② 3D Xe PFIB slice-and-view — 只做 2–3 颗金标（5×5×15 µm³ / 200 层，体素 5×6.27×10 nm）③ lab nano-CT（Xradia 810 Ultra）— 三维普查 + 同颗粒多圈重扫；可靠检出开口 ≥100–300 nm，<100 nm 被抹平；无价态/取向/闭口晶界。",
+      "color": "emerald",
+      "x": 241.10319858036752,
+      "y": 2158.0707149308937
+    },
+    {
+      "id": "cyezwgtvap",
+      "title": "原位电化学信息 — EIS / 恒流充放电",
+      "content": "表征手段（内部）：① EIS（每 10 圈，见证电芯不牺牲）— R_ohm / R_ct / R_SEI ② 恒流充放电全程 — 容量、库伦效率、dQ/dV、电压–电流–温度 ③ 时间点按 SOH 锚定：0 / 1 / 50 / 100 / 200 / 400 圈，作仿真输入信号。",
+      "color": "emerald",
+      "x": 241.07938596923287,
+      "y": 2333.0707149308937
+    },
+    {
+      "id": "cymbzlt6ec",
+      "title": "颗粒表面信息 — 顶视 SEM / EDS / XPS / 掠射 XRD",
+      "content": "表征手段（内部自做）：① 顶视 SEM — 形貌、表面开口裂纹（宽度/密度/取向、晶粒与晶界；用连续量，别用二值可见性）② SEM-EDS — 表面元素分布 ③ XPS — Ni 价态/化学态（只探 ~5–10 nm 表层）④ 掠射 XRD（GIXRD）— 相结构、晶格常数、应变。",
+      "color": "slate",
+      "x": -308.9206140307671,
+      "y": 1797.9849029369861
+    },
+    {
+      "id": "cymnlivdks",
+      "title": "颗粒内部开裂",
+      "content": "",
+      "color": "slate",
+      "x": -308.9206140307671,
+      "y": 1977.9063149260073
+    },
+    {
+      "id": "c3row6t3ts",
+      "title": "内外信息规律学习",
+      "content": "问题：95%概率无法得到颗粒级别的匹配。\n一组内外数据来源于相同圈数两个不同电极颗粒",
+      "color": "violet",
+      "x": 970.5708561742766,
+      "y": 1929.3887217314482
+    },
+    {
+      "id": "c3s8c4qkf0",
+      "title": "顶视SEM拍一个颗粒，然后fibsem切。这个能做到吗",
+      "content": "",
+      "color": "slate",
+      "x": 1269.24144495742,
+      "y": 1834.0707149308937
+    },
+    {
+      "id": "c3tyid6sku",
+      "title": "圈内匹配学习规律、圈间对比稳定性",
+      "content": "",
+      "color": "slate",
+      "x": 1269.24144495742,
+      "y": 2023.0752734583398
+    },
+    {
+      "id": "c4th9gywhd",
+      "title": "晶体学外-内 文献调研",
+      "content": "文献\t做了什么\t和「外部→内部」的关系\nTexture Evolution in Polycrystal Layered Oxide Cathode Particles for Lithium-Ion Batteries，Energy Mater. Adv. 2025，10.34133/energymatadv.0176\t用 EBSD 画单个二次颗粒取向分布图 + 多尺度表征；原始颗粒有显著面外织构 → 颗粒内应变不均 → 与脱锂时裂纹形成和扩展相关\t最接近的一篇：晶体学织构 → 裂纹；但用的是颗粒/截面 EBSD，不是「外表面盲预测内部裂纹」\nImpact of grain orientation architecture and boundary properties on chemo-mechanical cracking in NMC811 particles，J. Power Sources 2026（ScienceDirect）\t全耦合相场模型：晶粒取向架构、晶界性质 → 化学-力学开裂；晶界错配升高应力、加速开裂；径向织构（低错配壳 + 高错配核）抑制开裂\t建模：取向架构 → 裂纹，非实验外部预测\nChemo-mechanical modeling of crystallographic anisotropy…，Energy Storage Mater. 2026（ScienceDirect）\t颗粒尺度多物理场，解释 Ni-rich 晶间裂纹的晶体学起源\t建模，非实验\nIn Situ Fracture Behavior of Single Crystal NMC811，Batteries & Supercaps 2024，10.1002/batt.202400077\t单晶 NMC811 原位压缩；断裂行为呈晶体学取向依赖\t取向 → 断裂，但对象是单晶，不是二次颗粒内部裂纹\nUnrecoverable lattice rotation governs structural degradation of single-crystalline cathodes，Science 2024，10.1126/science.ado1675\t单晶正极的晶格旋转 → 结构退化\t晶体学 → 退化；非内部裂纹预测\nVisualization and quantification of lattice strain in battery cathode particles through EBSD imaging，Nat. Commun. 2026，10.1038/s41467-025-68166-6\t截面 EBSD（GROD）统计 4000+ 颗粒，量化晶格应变及其非均质；脱锂越深、循环越多越严重\t方法学：EBSD 可做大样本晶格应变统计；但不预测裂纹（作者自述 GITT 也受微裂纹影响）\nApplication of EBSD techniques to quantify effects of aging on sub-grain and spatial heterogeneity in NMC cathodes，Energy Storage Mater. 44:342–352 (2022)（OSTI 1832219）\t截面 EBSD 跟踪 NMC111 亚晶取向差随位置和循环的变化\t方法学：EBSD 测老化取向差；非裂纹预测\nDirect measurement of Gaussian distributed radial crystallographic orientations…，Energy Storage Mater. 45:399–411 (2022)，10.1016/j.ensm.2021.11.025\tEBSD 直接测二次颗粒径向取向分布，讨论对材料利用率的影响\t取向统计，未接裂纹\nDeciphering the Crystallographic Effect in Radially Architectured Polycrystalline Layered Cathode Materials，Angew. Chem. 2025，10.1002/anie.202503108\tTKD + 多模态表征径向结构多晶正极的晶体学效应\t邻近，是否涉及裂纹待核【摘要级】\nDirect observations of electrochemically induced intergranular cracking in polycrystalline NMC811 particles，J. Mater. Chem. A 2023，11:21322（RSC）\t脱锂时二次颗粒芯部出现显著开裂\t反证：内部裂纹可在芯部发生，外部表面看不到\nExploring cycling induced crystallographic change in NMC with XRD-CT，PCCP 2020，22:17814（RSC）\tXRD-CT 看循环引起的晶体学变化\t群体/体相晶体学，非单颗粒外部预测\nThe topographic origin of chemomechanical failure…，ChemRxiv 2026 预印本，10.26434/chemrxiv.15002900/v1\toperando DFXM 首次用于电池，直接看应变/取向\t完整颗粒原位晶体学表征的可能路线；preprint【摘要级】\nJEOL 应用笔记 SM2026-01（链接）\t原位纳米压痕 + SEM；CP 截面抛光后用 EBSD 测一次晶粒\t平台现实：NMC 的 EBSD 需要截面/抛光，不是外表面直接测\nBattery Imaging Library: EBSD NMC811 electrode，Zenodo 18037703\t公开的 NMC811 电极 EBSD 处理数据（10.2 MB）\t可复用数据资源（先确认是截面还是表面数据）",
+      "color": "slate",
+      "x": 473.1031985803675,
+      "y": 1898.6573223116425
+    },
+    {
+      "id": "c4tyx7gi6i",
+      "title": "形貌学 文献调研（几乎都是泼冷水）",
+      "content": "1. Goldbach et al. 2023 — 对外部形貌最直接的“泼冷水”\n\n年份/期刊：2023，ChemElectroChem；引用 6\n摘要要点：对比 SEM 图像与 Nano-XCT 三维重建，追踪原始和循环后 NMC811 极片的结构变化；虽然采用温和倍率，颗粒破裂仍随极片厚度和粒径显著不同；XCT 灰度分布定量显示近隔膜界面退化最重、与粒径呈倒数关系。关键是：开裂后颗粒形状和尺寸基本不变，所以仅分析形状/尺寸不够，必须看内部。\nDOI：10.1002/celc.202300353\nOA：是（直链未返回）\n建议：精读——直接支持“外部粗形貌可能对内部裂纹不敏感”。\n2. Qu et al. 2025 — 裂纹方向是“内部→表面”\n\n年份/期刊：2025，ACS Nano；引用 44\n摘要要点：长时快充后的 NMC811 在纳米和微米尺度均出现明显裂纹扩展；裂纹由颗粒内部快速扩展至表面，加速电解液渗入并在颗粒内部形成 CEI；提出由锂浓度梯度驱动的疲劳开裂机制，EELS/XRD 给出体相不可逆失锂和层状结构畸变的直接证据。\nDOI：10.1021/acsnano.5c07347\nOA：是（PDF）\n建议：精读——提醒你预测存在反向因果与选择偏倚：表面裂纹可能是内部裂纹的“结果”，不是早期预测因子。\n3. Rieder et al. 2025 — 2D 截面 SEM → 虚拟 3D 裂纹颗粒\n\n年份/期刊：2025，npj Computational Materials 11:232；引用 7（你们账本已收录）\n摘要要点：颗粒三维微结构影响性能，裂纹在压延和循环中发展；三维成像昂贵耗时，故提出立体学方法，仅用 2D 截面 SEM 数据生成裂纹网络统计等价的虚拟 3D 颗粒，可作为电化学-力学仿真几何输入。\nDOI：10.1038/s41524-025-01695-2\nOA：是（PDF）\n建议：精读方法，但别当答案——输入是截面 SEM，不是顶视外表面；输出是统计等价虚拟体，不是从表面预测该颗粒内部真实裂纹分布。\n4. Furat et al. 2023 — 超分辨 SEM + 立体学量化裂纹径向梯度\n\n年份/期刊：2023，Energy Storage Materials；引用 15\n摘要要点：对 6C 循环 200 圈、20/30/40/50 °C 下的 NMC532 截面 SEM 做超分辨与立体学分析，量化颗粒孔隙率、裂纹尺寸/长度/宽度分布、比表面积；结果孔隙率随温度升高，颗粒中心最大、沿半径向外表面递减，各温度下颗粒表面积相近。\nDOI：10.1016/j.ensm.2023.103036\nOA：是（直链未返回）\n建议：精读——“内部损伤中心重、表层轻”的空间梯度提示顶视表面可能系统性低估内部开裂。\n5. Yao et al. 2025 — SEM + 机器学习定量 NMC811 裂纹\n\n年份/来源：2025，ICSHMIM 2024 会议论文（NDT.net）；引用 1\n摘要要点：用机器学习处理高分辨 SEM 图像，统计 NCM811 快充循环裂纹；提取裂纹特征并探索与容量衰减的定量关系，服务于寿命退化模型。摘要称提供“内部视角”，但未说明图像是顶视表面还是截面。\nDOI：10.58286/31009\nOA：是（PDF）\n建议：略读／需核图——与 SEM＋ML＋裂纹最贴，但会议文且视图不明确，不能从摘要判定是外部→内部预测。\n6. Uzakbaiuly et al. 2025 — 标题最诱人，但摘要缺失\n\n年份/来源：2025，SSRN 预印本；引用 0；是锚点施引文献\n摘要要点：摘要不可用。标题 “Linking Microstructure to Lithium-Ion Diffusion in NMC811: A Multimodal Electron Microscopy and Deep Learning Study” 同时含 NMC811、多模态电镜与深度学习，但是否涉及裂纹、是否表面→内部都无法判断。\nDOI：10.2139/ssrn.5778987\nOA：是（SSRN）\n建议：手动取全文核实，暂不能列入证据。\n二、相邻的方法进展：定量、重建、SEM-mapping\n7. Niu et al. 2025 — “从低分辨表面重建内部”但对象不是外表面\n\n年份/期刊：2025，Small Science；引用 7\n摘要要点：提出生成扩散模型 REMind，在 FIB-SEM 两个低分辨切片表面之间生成高分辨内部结构，可放大切片间距；先验证于 SOFC 阳极，也迁移到 PEMFC 催化层和固态电池复合电极，像素重建误差 <10% 并给出生成不确定性。\nDOI：10.1002/smsc.202500414\nOA：是（PDF）\n建议：略读——表面→内部生成思路可借鉴，但“表面”是 FIB-SEM 切片面、对象是电极复合体，不是单颗粒外表面到裂纹。\n8. Kato et al. 2025 — 真正的 SEM–EDS + 统计学习流程\n\n年份/期刊：2025，Scientific Reports；引用 35\n摘要要点：针对 SEM–EDS 分析主观、不全面，提出自动化大图采集＋图像特征/降维/聚类＋EDS 分布统计距离的客观流程；用于锂离子电池极片退化，SEI 膜形貌与成分变化和专家判断一致。\nDOI：10.1038/s41598-025-89362-w\nOA：是\n建议：略读——“带 mapping 的 SEM”可复用的定量管线，但测的是电极表面 SEI，不是颗粒内部裂纹。\n9. Kramář et al. 2026 — SEM 内集成 SPM+EDS 的截面多模态映射\n\n年份/期刊：2026，Journal of Power Sources；引用 0\n摘要要点：SPM-SEM 与 EDS 同腔顺序采集，在同一离子抛光截面上映射电阻、元素和形貌；覆盖统计上可代表的颗粒群；在 NMC111 原始/化成后/50 圈各一个截面上，化成后颗粒边缘电阻中位数下降约 48%，循环后核心电阻由 77.7 升至 122 MΩ。\nDOI：10.1016/j.jpowsour.2026.242002\nOA：是（PDF）\n建议：略读——mapping SEM 前沿，但为截面 NMC111、每状态一张截面，不是顶视预测。\n10. Sun et al. 2025 — 表面化学↔体相电荷分布的干预证据\n\n年份/期刊：2025，Nature Communications；引用 67\n摘要要点：淬火热处理调节 Li 分布与颗粒近表面电子结构；副反应减少、二次颗粒内部电荷分布更均匀、4.5 V 循环更稳；同步辐射 X 射线揭示表面结构与体相电荷分布的相互作用。\nDOI：10.1038/s41467-025-56075-7\nOA：是（PDF）\n建议：略读——“表面处理→体相电荷”新证据，但 Y 是电荷分布不是裂纹，且为机制/改性并非预测。\n11. Jones et al. 2025 — 万颗粒级内部裂纹自动定量\n\n年份/期刊：2025，Small Methods；引用 2\n摘要要点：NMC 二次颗粒开裂在微-CT 中因部分体积效应变暗；GREAT2 自动追踪灰度变化，把分析速度从约 1400 颗粒/天提升到 1 分钟内 >10000 颗粒；支持原位/operando 时序追踪，工具包 GRAPES 已开放。\nDOI：10.1002/smtd.202500082\nOA：是（PDF）\n建议：略读——适合作为配对数据集的内部裂纹标签/统计引擎，不是外部预测。\n12. Niu et al. 2026 — 电池视觉/ML 综述导航\n\n年份/期刊：2026，Energy and AI；引用 0\n摘要要点：系统总结 AI 辅助电池成像在电极、颗粒群、单颗粒、原子尺度的进展：图像增强、特征提取、定量分析、结构-性能与退化路径识别；并讨论数据构建、标注、训练、验证与可复用框架。\nDOI：10.1016/j.egyai.2026.100964\nOA：是\n建议：精读目录——用其找数据集与视觉方法脉络，但目前只读摘要级。",
+      "color": "slate",
+      "x": 412.66704035366894,
+      "y": 1542.2530735157134
+    },
+    {
+      "id": "cd0vseqcwj",
+      "title": "时序信息规律学习",
+      "content": "圈数、内外损伤等",
+      "color": "violet",
+      "x": 970.5708561742766,
+      "y": 2447.728095581758
+    },
+    {
+      "id": "chbbjbmnmx",
+      "title": "2D截面随机生成三维模型",
+      "content": "Fuchs et al. 2025, Commun Mater, 10.1038/s43246-024-00728-5（预印本 arXiv:2407.05333）\tNMC811 多尺度虚拟颗粒。外壳由 nano-CT 随机场拟合；内部晶粒架构只用 2D EBSD 平面截面，通过 GBPD + Poisson 点过程 + GAN 拟合生成 3D 晶粒；数据公开。该研究是本路线最接近的同类工作，最该先补；但没有裂纹，且输入并非单一 2D SEM 截面喵\t21\nRieder et al. 2025, npj Comput Mater, 10.1038/s41524-025-01695-2\tNMC532，506 张 2D 截面；Laguerre 晶粒 + 晶面膨胀裂纹、9 参数；3D 未用实测 3D 验证（p.10, p.14），无参数表、代码不公开。这篇可定位为“首次给出可行方案的文章”，并非标准范例\t7\nChen et al. 2024, J Power Sources, 10.1016/j.jpowsour.2024.234054\tNMC532；图像重建的 3D 几何直接转 FE 网格，cohesive phase-field 模拟晶间／穿晶断裂；下游力学用法模板，不用来做 2D→3D 生成\t50（S2 41）\nSong et al. 2023, Adv Energy Mater, 10.1002/aenm.202204328\t单颗 NMC711 二次颗粒 3D 重建 + 电-化-力数字孪生；8C 电压误差 0.48%，用于裂纹形成诊断。说明“3D 颗粒重建→裂纹诊断”的完整链路\t21\nShishvan et al. 2023, J Power Sources, 10.1016/j.jpowsour.2023.233745\tNMC811 二次颗粒开裂与体积膨胀数值模型（各向异性锂化应变导致分布式开裂）。机理参照，非重构\t67（S2 47）\nWu et al. 2016, J Power Sources, 10.1016/j.jpowsour.2016.10.052\t同步辐射 X 射线断层重建 NMC 半电池 + 3D FE 应力；老论文但引用较高，实测 3D 参照\t71\nLiu et al. 2016, J Power Sources, 10.1016/j.jpowsour.2015.11.108\tFIB-SEM 连续切片，NMC / HE-NMC 正极循环前后 3D 微结构对比；实测 3D 真值参照\t82\nParks et al. 2023, J Mater Chem A, 10.1039/d3ta03057a\tNMC811 电化学诱导晶间开裂的直接观测；裂纹路径实验真值\t96",
+      "color": "violet",
+      "x": -308.9206140307671,
+      "y": 1617.2530735157134
+    },
+    {
+      "id": "chswbe0pmz",
+      "title": "1. 表面-内部",
+      "content": "",
+      "color": "slate",
+      "x": -566.9206140307672,
+      "y": 1973.6573223116425
+    },
+    {
+      "id": "chthv2mkko",
+      "title": "2. 2D截面-3D模型",
+      "content": "",
+      "color": "slate",
+      "x": -566.9206140307672,
+      "y": 1798.0752734583398
+    },
+    {
+      "id": "czfa7qfjsp",
+      "title": "Fuchs 2025 Commun Mater. 内外最小相关性",
+      "content": "外壳模型+内部晶粒模型+内外最小相关性\n能不能帮到我们？\n现成的零假设生成器（null model）：由于外壳与晶粒独立采样，它的合成数据里 I(shell; grains) ≈ 0，即“外部不携带内部信息”的天然对照。用它生成一批“内外无相关”的虚拟颗粒，再和用真实配对数据训练出的模型比较：真模型若显著优于这条“独立基线”，超出的部分近似是真实相关性带来的增益。这正好可以给主人主线中的问题（外壳到底能推出多少内部信息）提供一个可量化的下界参照。\n几何统计先验可复用：外壳 4 个描述符 + 晶粒 4 个描述符的分布、球谐到 L=9 的系数表（Table 1）、128 nm 体素、50 nm EBSD 步长、分割阈值（V<10 体素、Ψ<0.5 合并或丢弃、星形假设保住 96% 体积实现），都是现成可复用的参数库（p.2, p.4, p.11）。\n直接当路线①的料：公开的 NMC811 虚拟颗粒库（batterydata.energy.gov，p.11）可直接拿来做“仿真→3D 颗粒→截图配对”。但它是无孔、原始态、径向晶粒，用来预训练可以，用来替代裂纹状态不行【推断】。\n方法学套到裂纹尺度：只靠 2D 截面反推 3D 统计量这条链路，在 NMC811 上已经在外壳尺度和晶粒尺度各验证过一次；下一个尺度（孔隙/裂纹）是该团队自述的下一步（p.11）。\n",
+      "color": "slate",
+      "x": 43.999999999999986,
+      "y": 1276.264322352561
+    },
+    {
+      "id": "czk4i0z57n",
+      "title": "Null Model（外部完全不携带内部信息）",
+      "content": "现成的零假设生成器（null model）：由于外壳与晶粒独立采样，它的合成数据里 I(shell; grains) ≈ 0，即“外部不携带内部信息”的天然对照。用它生成一批“内外无相关”的虚拟颗粒，再和用真实配对数据训练出的模型比较：真模型若显著优于这条“独立基线”，超出的部分近似是真实相关性带来的增益。这正好可以给主人主线中的问题（外壳到底能推出多少内部信息）提供一个可量化的下界参照。",
+      "color": "slate",
+      "x": 331.99999999999994,
+      "y": 1276.264322352561
+    }
+  ],
+  "links": [
+    {
+      "id": "l4u8purtoy",
+      "from": "c4t6lhttun",
+      "to": "c4tw3pg3l1",
+      "label": ""
+    },
+    {
+      "id": "l4x6lmef7i",
+      "from": "c4snsls0rv",
+      "to": "c4vyn4tzie",
+      "label": ""
+    },
+    {
+      "id": "l4x8ekfun1",
+      "from": "c4vyn4tzie",
+      "to": "c4w5osnl0z",
+      "label": ""
+    },
+    {
+      "id": "l4x9tblsl3",
+      "from": "c4w5osnl0z",
+      "to": "c4wmgbi8bs",
+      "label": ""
+    },
+    {
+      "id": "l52jiatjtq",
+      "from": "c50wl6eadj",
+      "to": "c4snsls0rv",
+      "label": ""
+    },
+    {
+      "id": "l52lbjaegt",
+      "from": "c5218xno8p",
+      "to": "c4snsls0rv",
+      "label": ""
+    },
+    {
+      "id": "l7o2xuks7p",
+      "from": "c4vyn4tzie",
+      "to": "c7o165pikx",
+      "label": ""
+    },
+    {
+      "id": "l7wadsit3c",
+      "from": "c4wmgbi8bs",
+      "to": "c4t6lhttun",
+      "label": ""
+    },
+    {
+      "id": "l84amkam1f",
+      "from": "c4w5osnl0z",
+      "to": "c841y4307g",
+      "label": ""
+    },
+    {
+      "id": "l86nu5xobt",
+      "from": "c4tw3pg3l1",
+      "to": "c86ihxyeux",
+      "label": ""
+    },
+    {
+      "id": "l8uc7zbpef",
+      "from": "c5218xno8p",
+      "to": "c8u8c6xuon",
+      "label": ""
+    },
+    {
+      "id": "l8uxcw1195",
+      "from": "c4wmgbi8bs",
+      "to": "c7txfr2z2z",
+      "label": ""
+    },
+    {
+      "id": "l8xcvwljb7",
+      "from": "c7o165pikx",
+      "to": "c8vrmovk6p",
+      "label": ""
+    },
+    {
+      "id": "l8xep641hu",
+      "from": "c8u8c6xuon",
+      "to": "c8vrmovk6p",
+      "label": ""
+    },
+    {
+      "id": "l978ww3po9",
+      "from": "c4w5osnl0z",
+      "to": "c962e6ho2x",
+      "label": ""
+    },
+    {
+      "id": "l97cvi0y41",
+      "from": "c4wmgbi8bs",
+      "to": "c962e6ho2x",
+      "label": ""
+    },
+    {
+      "id": "l993mp6e2t",
+      "from": "c7txfr2z2z",
+      "to": "c98zd45ljm",
+      "label": ""
+    },
+    {
+      "id": "l9alym3b25",
+      "from": "c98zd45ljm",
+      "to": "c9ahbwgc4x",
+      "label": ""
+    },
+    {
+      "id": "l9nchblkb2",
+      "from": "c9mxe94eea",
+      "to": "c4wmgbi8bs",
+      "label": ""
+    },
+    {
+      "id": "l9new1o4p5",
+      "from": "c9n28vnwl3",
+      "to": "c4wmgbi8bs",
+      "label": ""
+    },
+    {
+      "id": "l9pxeudlqj",
+      "from": "c9mxe94eea",
+      "to": "c8u8c6xuon",
+      "label": ""
+    },
+    {
+      "id": "l9q3nwsmpi",
+      "from": "c9n28vnwl3",
+      "to": "c93upehi2z",
+      "label": ""
+    },
+    {
+      "id": "layko18mez",
+      "from": "c4tw3pg3l1",
+      "to": "cayh6s87ed",
+      "label": ""
+    },
+    {
+      "id": "lcuxztn3gp",
+      "from": "c4snsls0rv",
+      "to": "ccursibl1m",
+      "label": ""
+    },
+    {
+      "id": "lcv08zz79j",
+      "from": "ccursibl1m",
+      "to": "c86ihxyeux",
+      "label": ""
+    },
+    {
+      "id": "lcvd4k7nap",
+      "from": "c4wmgbi8bs",
+      "to": "ccursibl1m",
+      "label": ""
+    },
+    {
+      "id": "ldtojgeoll",
+      "from": "cdsek3rgft",
+      "to": "cdsksw5je4",
+      "label": ""
+    },
+    {
+      "id": "ldtprn72u3",
+      "from": "cdsksw5je4",
+      "to": "cdsq7q84ck",
+      "label": ""
+    },
+    {
+      "id": "le2l9nowey",
+      "from": "ccursibl1m",
+      "to": "ce2h3tl29r",
+      "label": ""
+    },
+    {
+      "id": "lo8ken58bt",
+      "from": "ce2h3tl29r",
+      "to": "co8hmp39ep",
+      "label": ""
+    },
+    {
+      "id": "lpz196fge8",
+      "from": "ce2h3tl29r",
+      "to": "cpywm13uw1",
+      "label": ""
+    },
+    {
+      "id": "lcamy2mkb8",
+      "from": "cc9rqb1gx8",
+      "to": "cca5wsnzeg",
+      "label": ""
+    },
+    {
+      "id": "lcap655at3",
+      "from": "cc9rqb1gx8",
+      "to": "ccagyhs5wz",
+      "label": ""
+    },
+    {
+      "id": "lcc27syrfj",
+      "from": "cca5wsnzeg",
+      "to": "ccbky05suv",
+      "label": ""
+    },
+    {
+      "id": "ld3367wxrv",
+      "from": "c4snsls0rv",
+      "to": "cc9rqb1gx8",
+      "label": ""
+    },
+    {
+      "id": "ld35n4iavd",
+      "from": "c4t6lhttun",
+      "to": "cc9rqb1gx8",
+      "label": ""
+    },
+    {
+      "id": "ldt40wwf16",
+      "from": "c93upehi2z",
+      "to": "cdt3ynm4ml",
+      "label": ""
+    },
+    {
+      "id": "lqvrjtprky",
+      "from": "cjwpenqq3j",
+      "to": "cqvgahbwk2",
+      "label": ""
+    },
+    {
+      "id": "lqy97eqka3",
+      "from": "cjx38347gr",
+      "to": "cqvgahbwk2",
+      "label": ""
+    },
+    {
+      "id": "lyacexnmmc",
+      "from": "cy5h30papz",
+      "to": "cy6rljck49",
+      "label": ""
+    },
+    {
+      "id": "lyadirssu4",
+      "from": "cy5h30papz",
+      "to": "cy7wq4vl4r",
+      "label": ""
+    },
+    {
+      "id": "lycudyajfb",
+      "from": "cjvljyfnzt",
+      "to": "cqvgahbwk2",
+      "label": ""
+    },
+    {
+      "id": "lyd2w5rlbe",
+      "from": "cy7wq4vl4r",
+      "to": "cyc1y18qfd",
+      "label": ""
+    },
+    {
+      "id": "lydpphtlir",
+      "from": "cy5h30papz",
+      "to": "cdt3ynzg6v",
+      "label": ""
+    },
+    {
+      "id": "lyf6be5ahw",
+      "from": "cy6rljck49",
+      "to": "cyezwgtvap",
+      "label": ""
+    },
+    {
+      "id": "lymvjulhjp",
+      "from": "cymbzlt6ec",
+      "to": "cjvljyfnzt",
+      "label": ""
+    },
+    {
+      "id": "lymwlvpqqb",
+      "from": "cymbzlt6ec",
+      "to": "cjwpenqq3j",
+      "label": ""
+    },
+    {
+      "id": "lymxqdnwj0",
+      "from": "cymbzlt6ec",
+      "to": "cjx38347gr",
+      "label": ""
+    },
+    {
+      "id": "lyn4hilo0l",
+      "from": "cymnlivdks",
+      "to": "cyc1y18qfd",
+      "label": ""
+    },
+    {
+      "id": "lytotk7m9a",
+      "from": "ccbky05suv",
+      "to": "cyezwgtvap",
+      "label": ""
+    },
+    {
+      "id": "lytrq72i0d",
+      "from": "ccbky05suv",
+      "to": "cyc1y18qfd",
+      "label": ""
+    },
+    {
+      "id": "lz4cfw1cep",
+      "from": "c50wl6eadj",
+      "to": "ccagyhs5wz",
+      "label": ""
+    },
+    {
+      "id": "l1axufapzr",
+      "from": "cyc1y18qfd",
+      "to": "c9gg9phe93",
+      "label": ""
+    },
+    {
+      "id": "l1cwjhw7x2",
+      "from": "c9gg9phe93",
+      "to": "cce60wnpqf",
+      "label": ""
+    },
+    {
+      "id": "l3sbhtp81p",
+      "from": "c3row6t3ts",
+      "to": "c3s8c4qkf0",
+      "label": ""
+    },
+    {
+      "id": "l3uojddg99",
+      "from": "c3row6t3ts",
+      "to": "c3tyid6sku",
+      "label": ""
+    },
+    {
+      "id": "l3yyyjohuj",
+      "from": "cqvgahbwk2",
+      "to": "c3row6t3ts",
+      "label": ""
+    },
+    {
+      "id": "l42wlqtnkr",
+      "from": "cce60wnpqf",
+      "to": "c3row6t3ts",
+      "label": ""
+    },
+    {
+      "id": "l4tm67513n",
+      "from": "cjx38347gr",
+      "to": "c4th9gywhd",
+      "label": ""
+    },
+    {
+      "id": "l4vnttmday",
+      "from": "cjvljyfnzt",
+      "to": "c4tyx7gi6i",
+      "label": ""
+    },
+    {
+      "id": "ld0zjgqgcy",
+      "from": "cyezwgtvap",
+      "to": "cd0vseqcwj",
+      "label": ""
+    },
+    {
+      "id": "ld19pydkvk",
+      "from": "cce60wnpqf",
+      "to": "cd0vseqcwj",
+      "label": ""
+    },
+    {
+      "id": "ld1c8fcd4q",
+      "from": "cqvgahbwk2",
+      "to": "cd0vseqcwj",
+      "label": ""
+    },
+    {
+      "id": "lhtxnkorzs",
+      "from": "ccagyhs5wz",
+      "to": "chthv2mkko",
+      "label": ""
+    },
+    {
+      "id": "lhtz3d5q8u",
+      "from": "ccagyhs5wz",
+      "to": "chswbe0pmz",
+      "label": ""
+    },
+    {
+      "id": "lhu1wlla5e",
+      "from": "chswbe0pmz",
+      "to": "cymbzlt6ec",
+      "label": ""
+    },
+    {
+      "id": "lhu35zle1i",
+      "from": "chswbe0pmz",
+      "to": "cymnlivdks",
+      "label": ""
+    },
+    {
+      "id": "lhuy1esxkf",
+      "from": "chthv2mkko",
+      "to": "chbbjbmnmx",
+      "label": ""
+    },
+    {
+      "id": "lqhhmh0bxb",
+      "from": "cy7wq4vl4r",
+      "to": "cqvgahbwk2",
+      "label": ""
+    },
+    {
+      "id": "lzfkmgjs3a",
+      "from": "chbbjbmnmx",
+      "to": "czfa7qfjsp",
+      "label": ""
+    },
+    {
+      "id": "lzkmmozg64",
+      "from": "czfa7qfjsp",
+      "to": "czk4i0z57n",
+      "label": ""
+    }
+  ],
+  "view": {
+    "x": 733.4322759154857,
+    "y": -329.5440335407726,
+    "zoom": 0.4297717974908331
+  }
+}

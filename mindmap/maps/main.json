@@ -1,0 +1,1102 @@
+{
+  "version": 1,
+  "map": "main",
+  "revision": 687,
+  "cards": [
+    {
+      "id": "cxhxbsd3wi",
+      "title": "新目录总逻辑",
+      "content": "6 章 = 层级（系统→单体→材料）× 技术形态（在线/离线）。第 1 章是总纲（四层能力）；2–5 章每章固定四节：搭建与技术开发 / 技术路线 / 核心组件与工艺 / 典型失效案例。极片不再独立成章，只在 4.4 案例出现。",
+      "color": "slate",
+      "x": 771.1366651261983,
+      "y": 1139.017722601174
+    },
+    {
+      "id": "cxhxbs0zms",
+      "title": "第 1 章 多层级原位实验分析系统",
+      "content": "总纲。1.1 系统在线全覆盖传感与工况监测（光纤阵列测温、光纤拉曼气体）；1.2 单体在线无损表征与失效定位（内部力学无损感知、植入式+外置协同）；1.3 单体高保真解析与多模态表征（干房与惰性平台、多技术联用与三维）；1.4 材料结构解析与界面反应（TEM 三维重建、原位液相 TEM）。四节=四种能力，不是四个层级。",
+      "color": "slate",
+      "x": 1296,
+      "y": 667
+    },
+    {
+      "id": "cxhxbsduk1",
+      "title": "第 2 章 系统在线传感与实时检测",
+      "content": "2.1 平台搭建与技术开发；2.2 技术路线；2.3 核心组件与工艺；2.4 系统典型失效分析案例。对应 1.1，是全篇唯一以「系统」为观察对象的章。",
+      "color": "pink",
+      "x": 1296,
+      "y": 836
+    },
+    {
+      "id": "cxhxbs3x87",
+      "title": "第 3 章 单体原位表征与工况监测",
+      "content": "3.1 搭建（3.1.1 失效类型与监测流程、3.1.2 平台设计思路）；3.2 技术路线；3.3 核心组件与工艺；3.4 单体典型失效案例。对应 1.2，在线通道。",
+      "color": "violet",
+      "x": 1296,
+      "y": 1005
+    },
+    {
+      "id": "cxhxbsg16a",
+      "title": "第 4 章 单体离线拆解与多模态表征",
+      "content": "4.1–4.3 同四节结构；4.4「电池极片、电解液典型失效分析案例」——极片在此从独立层级降为拆解后的样品级，这是与旧目录最大的差别。对应 1.3。",
+      "color": "sky",
+      "x": 1296,
+      "y": 1174
+    },
+    {
+      "id": "cxhxbs85op",
+      "title": "第 5 章 材料结构解析与化学信息表征",
+      "content": "5.1–5.3 同四节结构；5.4 材料典型失效案例。对应 1.4，是全篇最深一层，也是现有四个案例（LMFP 热/过充、LFP 电解液、石墨快充）的实际落点。",
+      "color": "emerald",
+      "x": 1296,
+      "y": 1343
+    },
+    {
+      "id": "cxhxbsl5qp",
+      "title": "第 6 章 机器学习方法（未定）",
+      "content": "6.1 系统-单体失效时间预测；6.2 系统-单体失效预警；6.3 单体-材料失效模式识别；6.4 材料失效机理解析。四小节是「需求 × 层级」，不是算法分类。候选框架：PECS 2024（数据制度三分）、Appl. Energy 2022（机理/模式/指标）、Battery Energy 2026（material/electrode/cell/pack）。悬着：6.3 的跨层接口怎么定义。",
+      "color": "amber",
+      "x": 1296,
+      "y": 1512
+    },
+    {
+      "id": "cqosxo8734",
+      "title": "Battery safety: Machine learning-based prognostics",
+      "content": "10.1016/j.pecs.2023.101142",
+      "color": "slate",
+      "x": 298.07375775042726,
+      "y": 2506.208369846767
+    },
+    {
+      "id": "cqpgitft0n",
+      "title": "机器学习x单体级别",
+      "content": "机器学习+基于物理的电池模型，更适合滥用条件下的电池失效预测\n预测非线性电池演化",
+      "color": "slate",
+      "x": 648.0728798119419,
+      "y": 2336.2386440392565
+    },
+    {
+      "id": "cqqe7xluwd",
+      "title": "机器学习x电池模块、电池包级别",
+      "content": "无监督、半监督、自监督模型+无标记大数据\n放到系统层面",
+      "color": "slate",
+      "x": 655.1366651261983,
+      "y": 3225
+    },
+    {
+      "id": "cr2kvwz3o3",
+      "title": "Feature-Based Model（系统/单体）",
+      "content": "基于特征的模型：对电池安全风险等级进行预测",
+      "color": "pink",
+      "x": 960,
+      "y": 1992
+    },
+    {
+      "id": "crbjx6dagq",
+      "title": "分类",
+      "content": "normal cells, defective cells, shorted cells without potential thermal runaway, and shorted cells with potential thermal runaway,",
+      "color": "amber",
+      "x": 1272,
+      "y": 1992
+    },
+    {
+      "id": "crdbcoq38y",
+      "title": "mRVM诊断电池内部短路（单体）",
+      "content": "短路原因的分类（力/热/电）",
+      "color": "violet",
+      "x": 960,
+      "y": 2160
+    },
+    {
+      "id": "crdwrvaxmb",
+      "title": "分类",
+      "content": "diagnose internal short circuits in batteries subjected to mechanical, electrical, and thermal abuses",
+      "color": "amber",
+      "x": 1272,
+      "y": 2160
+    },
+    {
+      "id": "criu1rj83k",
+      "title": "机器学习+有限元模型（单体）",
+      "content": "电池安全包线\n是否电池在现在会发生内部短路",
+      "color": "violet",
+      "x": 960,
+      "y": 2328
+    },
+    {
+      "id": "crt2nsb7wl",
+      "title": "回归",
+      "content": "电池在当前情况下的安全风险",
+      "color": "amber",
+      "x": 1272,
+      "y": 2328
+    },
+    {
+      "id": "cs92wnwmwh",
+      "title": "电热框架+ANN→监测电池包外部短路（系统/单体）",
+      "content": "外部短路",
+      "color": "pink",
+      "x": 960,
+      "y": 2496
+    },
+    {
+      "id": "csdqujz12a",
+      "title": "目标",
+      "content": "精确热/电数据的重要性？\n不过主要面向动力电池包",
+      "color": "amber",
+      "x": 1272,
+      "y": 2496
+    },
+    {
+      "id": "csj5945ygt",
+      "title": "领域特征+电化学特征 分类网络→监测潜在单体风险（系统/单体）",
+      "content": "潜在单体风险",
+      "color": "pink",
+      "x": 960,
+      "y": 2664
+    },
+    {
+      "id": "cts27ju68c",
+      "title": "早期预测模型→预测电池循环寿命（单体）",
+      "content": "预测寿命（时域）",
+      "color": "violet",
+      "x": 960,
+      "y": 2832
+    },
+    {
+      "id": "cuhcxao1er",
+      "title": "EIS+GPR→容量评估（单体）",
+      "content": "刚才是时域现在是频域",
+      "color": "violet",
+      "x": 960,
+      "y": 3000
+    },
+    {
+      "id": "c19vc3bn1g",
+      "title": "小数据集问题",
+      "content": "一定要写进来，分析一下电池问题为什么是小数据集问题",
+      "color": "amber",
+      "x": 960,
+      "y": 3168
+    },
+    {
+      "id": "c1auqe8bmu",
+      "title": "小样本学习：迁移学习、生成模型...",
+      "content": "",
+      "color": "amber",
+      "x": 1298.874717175616,
+      "y": 3075
+    },
+    {
+      "id": "c1b67ph8ii",
+      "title": "物理提示模型",
+      "content": "",
+      "color": "amber",
+      "x": 1298.874717175616,
+      "y": 3243
+    },
+    {
+      "id": "c27cy9v71l",
+      "title": "电池失效分析的机器学习方法应用挑战",
+      "content": "",
+      "color": "amber",
+      "x": 1608,
+      "y": 1656
+    },
+    {
+      "id": "c27je1e5va",
+      "title": "4层级",
+      "content": "",
+      "color": "slate",
+      "x": 1608,
+      "y": 1466.7295159885352
+    },
+    {
+      "id": "c2d0aqrv2r",
+      "title": "数据集稀疏 小样本学习",
+      "content": "",
+      "color": "amber",
+      "x": 1941.2349215336892,
+      "y": 1753.1275888502023
+    },
+    {
+      "id": "c2dnftq6g3",
+      "title": "模型黑箱 模型解释",
+      "content": "",
+      "color": "amber",
+      "x": 1941.2349215336892,
+      "y": 1921.1275888502023
+    },
+    {
+      "id": "c2e8skj58o",
+      "title": "纯数据驱动的局限 物理信息模型",
+      "content": "",
+      "color": "amber",
+      "x": 1941.2349215336892,
+      "y": 2089.1275888502023
+    },
+    {
+      "id": "c4imf5ox5b",
+      "title": "系统、单体失效预警",
+      "content": "",
+      "color": "pink",
+      "x": 2568.68734741211,
+      "y": 2850
+    },
+    {
+      "id": "c4j1gz9q2e",
+      "title": "单体在线状态检测与寿命预测",
+      "content": "",
+      "color": "violet",
+      "x": 2568.68734741211,
+      "y": 3018
+    },
+    {
+      "id": "c4jfjwiuzi",
+      "title": "单体离线多模态表征与失效模式诊断",
+      "content": "",
+      "color": "sky",
+      "x": 2568.68734741211,
+      "y": 3186
+    },
+    {
+      "id": "c4kekzwcx0",
+      "title": "材料失效机理解析",
+      "content": "",
+      "color": "emerald",
+      "x": 2568.68734741211,
+      "y": 3354
+    },
+    {
+      "id": "cqn5xj0r4x",
+      "title": "Towards unified machine learning characterization of lithium-ion battery degradation across multiple levels: A critical review",
+      "content": "Li, West, Preindl — Applied Energy 316 (2022) 119030 | doi:10.1016/j.apenergy.2022.119030 | 9 页\n四支 = 认知深度轴：应力因素 → 机理 → 模式 → 指标（§3.1–3.4, p.4–6），不是物理尺度轴\n另有 §2 Table 1 与 §4 统一框架（p.5–7）\n覆盖：单体四格全满；极片只有模式；材料只有机理；系统只有指标",
+      "color": "slate",
+      "x": 310.37539127043647,
+      "y": 4030.589929655486
+    },
+    {
+      "id": "cqt2iv9pzp",
+      "title": "Stress factors 老化应力因素（工况：温度/电压/C-rate/静置）",
+      "content": "传统：设计循环/静置/倍率实验序列 → 找最伤电池的应力（NCA 高倍率有路径依赖 [56–58]）\nML：特征选取排序 → 高温、放电电流权重最高 [59]；最多 30 个 V/I/T 特征 [60,61]\n⚠️ 特征耦合陷阱：中 SOC 区间 RUL 预测排第一，其实是低/高 SOC 的代理 [31]\n§3.1, p.4",
+      "color": "slate",
+      "x": 667.4382986462074,
+      "y": 3796.589929655486
+    },
+    {
+      "id": "cr10ifihab",
+      "title": "Mechanisms 机理（SEI/析锂/开裂/TM 溶解/晶格畸变）",
+      "content": "两条路：死后解剖（破坏性） vs 非破坏诊断\n非破坏（EIS/ICA/GITT）只定性跟踪 SEI/析锂；ML 加速 PBM [65]；预置敏感性两类电芯证可分 [66]\n机理目标数据最难获取（p.6）→ 统一框架瓶颈\n§3.2, p.4–5",
+      "color": "slate",
+      "x": 667.4382986462074,
+      "y": 3987.589929655486
+    },
+    {
+      "id": "cr1g2h2d9g",
+      "title": "Modes 失效模式",
+      "content": "LLI（失锂）、LAM（PE/NE 失活性物质）、化学计量漂移、阻抗变化 [15,32]\n两段退化：线性段 LAM 潜伏、LLI 主导 → 加速段 LAM 主导 [68]\n量化靠下面四支；NN 可绕过参数辨识直接回归 [74,75]\n§3.3, p.5",
+      "color": "slate",
+      "x": 667.4382986462074,
+      "y": 4178.589929655486
+    },
+    {
+      "id": "cr2c1l8cpp",
+      "title": "Metrics 指标（SoH/RUL/SoP/knee）",
+      "content": "最易观测、研究最多\n三类输入（见下）：循环数据 / 充放电曲线 / 专用诊断信号\n云端数字孪生：BOL 表征 + 循环数据持续更新 [40,87]\n§3.4, p.6",
+      "color": "slate",
+      "x": 667.4382986462074,
+      "y": 4370.589929655486
+    },
+    {
+      "id": "csydzwc4gw",
+      "title": "破坏性分析（死后解剖）",
+      "content": "X 射线谱学 + X 射线断层（tomography，不是「透射」）\nNN 聚类 → NMC 颗粒尺寸/脱离/电导，变倍率对比 [63]\n自编码器聚类 → 颗粒应变/开裂区域与程度 [64]\n也可用 SEM/TEM",
+      "color": "emerald",
+      "x": 1003.1366651261984,
+      "y": 3912.589929655486
+    },
+    {
+      "id": "csykciruds",
+      "title": "非破坏性分析",
+      "content": "EIS / ICA / GITT：可跟踪 SEI、析锂等，但只定性\n要更深需 ML 加速 PBM [65] 或人为设计可分电芯 [66]",
+      "color": "violet",
+      "x": 1003.1366651261983,
+      "y": 4082.5414272872113
+    },
+    {
+      "id": "ct93t3ry40",
+      "title": "特征选取（原文归为非监督学习）",
+      "content": "自动找最重要应力 [31]\n随机森林：高温、放电电流最高 [59]\n⚠️ 耦合会让排序误导（中 SOC 最高=代理）[31]",
+      "color": "slate",
+      "x": 1003.1366651261983,
+      "y": 3740.2322237009694
+    },
+    {
+      "id": "ctdah71f3s",
+      "title": "AI-aid成像框架",
+      "content": "NN 聚类分割 NMC 颗粒；自编码器提取应变区域 [63,64]\n把谱学/断层数据变成可量化的微观参数（尺寸、脱离、电导、应变）",
+      "color": "slate",
+      "x": 1284.301633520009,
+      "y": 3815.2322237009694
+    },
+    {
+      "id": "ctm2orw19z",
+      "title": "生成式学习框架（SEI 模型）",
+      "content": "以大量 SEI 形成数据训练，预测任意工况 SEI 行为，可推广到其他机理 [65]\n属 ML 加速物理模型，不是诊断手段",
+      "color": "slate",
+      "x": 1284.301633520009,
+      "y": 3985.183721332695
+    },
+    {
+      "id": "c25r50mibj",
+      "title": "要量化 LLI / LAM",
+      "content": "LLI = 失锂；LAM = 失活性物质（PE/NE 分开）\n四支：半电池 OCV、PBM 参数、EIS/ECM、DTV/OCV-传热\nNN 回归可绕过参数辨识 [74,75]\n传统半电池OCV需要拆解电池，非原位，但是现在也有能做全电池OCV的",
+      "color": "slate",
+      "x": 1003.1366651261986,
+      "y": 4592.884952523856
+    },
+    {
+      "id": "c5accki6kq",
+      "title": "Half-cell OCV 半电池开路电压模型",
+      "content": "Alawa 工具箱参数化 LLI/LAM [67–70]\nICA/DVA 峰位、峰宽高度敏感 [68]",
+      "color": "sky",
+      "x": 1284.301633520009,
+      "y": 4508.848822234754
+    },
+    {
+      "id": "c5aypzksir",
+      "title": "PBM parameters 物理模型参数",
+      "content": "SPM 估 OCV 并取模式 [76]；P2D 追踪 LAM、扩散率、反应常数 [77]；SPM/P2D/改进 SPM 直接算 LLI/LAM [78]\n扩散率 ↔ 颗粒开裂、SEI [77,78]；计算量大 → 需 ML 加速",
+      "color": "emerald",
+      "x": 1284.301633520009,
+      "y": 4846.537909562602
+    },
+    {
+      "id": "c5dupdrf8r",
+      "title": "ECM 等效电路模型（EIS）",
+      "content": "EIS 主要定性；电荷转移/扩散过电位与 LLI 相关 [79]\n⚠️ 电阻↔LLI、扩散↔LAM 的硬绑定被原文判为 dubious [80,81]；过电位只可定性 [82]",
+      "color": "violet",
+      "x": 1284.301633520009,
+      "y": 4328.589929655486
+    },
+    {
+      "id": "c5fy5h9dzp",
+      "title": "OCV-传热模型 / DTV（温度法）",
+      "content": "正负极温差诱导独特模式，更冷一极退化更快 [83]\nDTV [84] 扩展为 OCV-传热模型参数化 LLI/LAM [35]\n瓶颈：需在 pack 内精确测温",
+      "color": "sky",
+      "x": 1284.301633520009,
+      "y": 4677.510268509308
+    },
+    {
+      "id": "c5ik58na0y",
+      "title": "评估 SoH/RUL：三类输入（复杂度递减）",
+      "content": "1 循环数据（V/I/T）：信息最全，RUL 常用；Severson 首个 100 循环 [100]\n2 充放电电压曲线：可只用 25% SOC 窗口 [105,106]；NARX 下窗宽比位置更重要 [108]\n3 专用诊断信号：最省；EIS 谱→RUL [109]；单个 GITT 脉冲+NN [110–112]",
+      "color": "slate",
+      "x": 1003.1366651261985,
+      "y": 5018.435080961344
+    },
+    {
+      "id": "c5v46xyjs6",
+      "title": "EIS、OCV、ICA、DVA...→GPR、SVM、NN",
+      "content": "NN/SVM [88,89]；GPR [92–95]\n特征工程与模型预测同样重要 [31,61,97–99]\n太早期预测误差迅速增大 [102]",
+      "color": "violet",
+      "x": 1284.301633520009,
+      "y": 5182.5484160570695
+    },
+    {
+      "id": "c8862yjn3g",
+      "title": "§2 关键综述 Table 1（27 篇）",
+      "content": "27 篇综述按「多层 / 机理 / 模式 / 指标」四类归档\n空白：没人做过跨四层的 ML 批判性综述 → 本文命题 §4（p.2–4）",
+      "color": "slate",
+      "x": 667.3016335200091,
+      "y": 3604.589929655486
+    },
+    {
+      "id": "c8862y27du",
+      "title": "§4 统一框架（全文贡献）",
+      "content": "每循环间插 20 h pseudo-OCV + 分钟级 GITT 式脉冲（多 SOC 点）→ NN 回归四层目标\n真机 + 数字孪生并行（孪生补数据）\n瞬态=过电位（EIS/GITT/脉冲）；稳态=pseudo-OCV（ICA/DVA/DTV）\n机制最难：需声学/应变/光学原位；Fig.4–6（p.5–7）",
+      "color": "slate",
+      "x": 667.3016335200091,
+      "y": 4561.589929655486
+    },
+    {
+      "id": "c8862y2i1u",
+      "title": "覆盖：物理尺度 × 认知深度",
+      "content": "单体：四格全满\n极片：只有模式（+电极温差 [83]）\n材料：只有机理（X 射线 [63–65]）\n系统：只有指标（云端孪生 [40,87]）\n空白：系统×机理/模式、极片×机理/指标、材料×指标",
+      "color": "slate",
+      "x": 667.3016335200091,
+      "y": 4941.589929655486
+    },
+    {
+      "id": "c8862ywz9z",
+      "title": "预置敏感性电芯 → 非破坏可分 [66]",
+      "content": "两批电芯分别预置 SEI / 析锂敏感性；EIS、ICA、GITT 即可区分 [66]（p.4–5）",
+      "color": "slate",
+      "x": 1284.301633520009,
+      "y": 4157.541427287211
+    },
+    {
+      "id": "c8862yytwh",
+      "title": "云端数字孪生 [40,87]",
+      "content": "每芯孪生 = BOL 表征 + 循环数据持续更新；系统层唯一落点（仍属展望）[40,87]（p.6）",
+      "color": "rose",
+      "x": 1284.301633520009,
+      "y": 5016.589929655486
+    },
+    {
+      "id": "ccmeubusv2",
+      "title": "英文词汇翻译问题",
+      "content": "",
+      "color": "slate",
+      "x": 2205.084895287906,
+      "y": 4030.5899296554862
+    },
+    {
+      "id": "ccmti33dot",
+      "title": "Stress Factors",
+      "content": "老化应力因素",
+      "color": "slate",
+      "x": 2498.133994032284,
+      "y": 3837.589929655486
+    },
+    {
+      "id": "ccn9t54g0t",
+      "title": "Performance Metric",
+      "content": "性能指标",
+      "color": "slate",
+      "x": 2498.133994032284,
+      "y": 4030.5899296554867
+    },
+    {
+      "id": "c4907xwicw",
+      "title": "平台搭建与技术开发",
+      "content": "",
+      "color": "slate",
+      "x": 4083.5986777940366,
+      "y": 667
+    },
+    {
+      "id": "c4a1ct32fi",
+      "title": "平台 设计搭建",
+      "content": "",
+      "color": "slate",
+      "x": 3688.0748800857173,
+      "y": 291.26834214659743
+    },
+    {
+      "id": "c4a66qrfch",
+      "title": "技术路线",
+      "content": "",
+      "color": "slate",
+      "x": 3329.6413482313756,
+      "y": 559.5235108789898
+    },
+    {
+      "id": "c4adlfjrns",
+      "title": "核心组件工艺",
+      "content": "",
+      "color": "slate",
+      "x": 3329.641348231375,
+      "y": 735.6674819522145
+    },
+    {
+      "id": "c4akv2ai5h",
+      "title": "典型失效分析案例",
+      "content": "",
+      "color": "slate",
+      "x": 3329.6413482313756,
+      "y": 910.2820913598318
+    },
+    {
+      "id": "c4eye5odwj",
+      "title": "平台创新点",
+      "content": "",
+      "color": "slate",
+      "x": 4083.5986777940366,
+      "y": 1206.4764891210102
+    },
+    {
+      "id": "c4fwzsq8bh",
+      "title": "技术突破与创新型分析",
+      "content": "",
+      "color": "slate",
+      "x": 3329.6413482313746,
+      "y": 1118
+    },
+    {
+      "id": "c4g63lshl5",
+      "title": "技术难点与解决方案",
+      "content": "",
+      "color": "slate",
+      "x": 3329.6413482313756,
+      "y": 1287
+    },
+    {
+      "id": "c4hp0x908x",
+      "title": "核心指标验证",
+      "content": "",
+      "color": "slate",
+      "x": 4083.598677794037,
+      "y": 1638.5185051095455
+    },
+    {
+      "id": "c4hwwbkuv9",
+      "title": "性能指标对比",
+      "content": "",
+      "color": "slate",
+      "x": 3329.6413482313756,
+      "y": 1531.0420159885352
+    },
+    {
+      "id": "c4i77mtgrb",
+      "title": "技术可行性验证",
+      "content": "",
+      "color": "slate",
+      "x": 3329.6413482313756,
+      "y": 1720.3125
+    },
+    {
+      "id": "c4j1mkd9h3",
+      "title": "应用与产业化前景",
+      "content": "",
+      "color": "slate",
+      "x": 3718.1477662489283,
+      "y": 1996.1275888502023
+    },
+    {
+      "id": "c4ksqpbv1s",
+      "title": "多层级专题科技报告（已有材料）",
+      "content": "",
+      "color": "slate",
+      "x": 4579.206013788079,
+      "y": 1013.3125
+    },
+    {
+      "id": "c54y5ttl29",
+      "title": "失效类型及监测流程",
+      "content": "",
+      "color": "slate",
+      "x": 3329.6413482313746,
+      "y": 188.20851737847647
+    },
+    {
+      "id": "c559wstpuh",
+      "title": "平台设计思路",
+      "content": "",
+      "color": "slate",
+      "x": 3329.6413482313746,
+      "y": 381.7019575458954
+    }
+  ],
+  "links": [
+    {
+      "id": "lxi6prgrpd",
+      "from": "cxhxbsd3wi",
+      "to": "cxhxbs0zms",
+      "label": ""
+    },
+    {
+      "id": "lxi6pxgha1",
+      "from": "cxhxbsd3wi",
+      "to": "cxhxbsduk1",
+      "label": ""
+    },
+    {
+      "id": "lxi6q15zia",
+      "from": "cxhxbsd3wi",
+      "to": "cxhxbs3x87",
+      "label": ""
+    },
+    {
+      "id": "lxi6q7vtj2",
+      "from": "cxhxbsd3wi",
+      "to": "cxhxbsg16a",
+      "label": ""
+    },
+    {
+      "id": "lxi6qe52bp",
+      "from": "cxhxbsd3wi",
+      "to": "cxhxbs85op",
+      "label": ""
+    },
+    {
+      "id": "lxi6qjl8c7",
+      "from": "cxhxbsd3wi",
+      "to": "cxhxbsl5qp",
+      "label": ""
+    },
+    {
+      "id": "lqqnq7x04k",
+      "from": "cqosxo8734",
+      "to": "cqpgitft0n",
+      "label": ""
+    },
+    {
+      "id": "lqqq971su1",
+      "from": "cqosxo8734",
+      "to": "cqqe7xluwd",
+      "label": ""
+    },
+    {
+      "id": "lr2o24i40r",
+      "from": "cqpgitft0n",
+      "to": "cr2kvwz3o3",
+      "label": ""
+    },
+    {
+      "id": "lrbn091cya",
+      "from": "cr2kvwz3o3",
+      "to": "crbjx6dagq",
+      "label": ""
+    },
+    {
+      "id": "lrdeky3bsa",
+      "from": "cqpgitft0n",
+      "to": "crdbcoq38y",
+      "label": ""
+    },
+    {
+      "id": "lrerf9i6jh",
+      "from": "crdbcoq38y",
+      "to": "crdwrvaxmb",
+      "label": ""
+    },
+    {
+      "id": "lriyn1zafh",
+      "from": "cqpgitft0n",
+      "to": "criu1rj83k",
+      "label": ""
+    },
+    {
+      "id": "lrtccd5f9f",
+      "from": "criu1rj83k",
+      "to": "crt2nsb7wl",
+      "label": ""
+    },
+    {
+      "id": "ls97sr7adf",
+      "from": "cqpgitft0n",
+      "to": "cs92wnwmwh",
+      "label": ""
+    },
+    {
+      "id": "lsdum3f0u3",
+      "from": "cs92wnwmwh",
+      "to": "csdqujz12a",
+      "label": ""
+    },
+    {
+      "id": "lsj9r1p81y",
+      "from": "cqpgitft0n",
+      "to": "csj5945ygt",
+      "label": ""
+    },
+    {
+      "id": "lts9esysuo",
+      "from": "cqpgitft0n",
+      "to": "cts27ju68c",
+      "label": ""
+    },
+    {
+      "id": "luhjmuh3e9",
+      "from": "cqpgitft0n",
+      "to": "cuhcxao1er",
+      "label": ""
+    },
+    {
+      "id": "l1a2mcpo7u",
+      "from": "cqpgitft0n",
+      "to": "c19vc3bn1g",
+      "label": ""
+    },
+    {
+      "id": "l1ax2z375o",
+      "from": "c19vc3bn1g",
+      "to": "c1auqe8bmu",
+      "label": ""
+    },
+    {
+      "id": "l1b91a929r",
+      "from": "c19vc3bn1g",
+      "to": "c1b67ph8ii",
+      "label": ""
+    },
+    {
+      "id": "l27pabfwdr",
+      "from": "cxhxbsl5qp",
+      "to": "c27cy9v71l",
+      "label": ""
+    },
+    {
+      "id": "l27qvma7d2",
+      "from": "cxhxbsl5qp",
+      "to": "c27je1e5va",
+      "label": ""
+    },
+    {
+      "id": "l2eg394yax",
+      "from": "c27cy9v71l",
+      "to": "c2d0aqrv2r",
+      "label": ""
+    },
+    {
+      "id": "l2eh6bn2cs",
+      "from": "c27cy9v71l",
+      "to": "c2dnftq6g3",
+      "label": ""
+    },
+    {
+      "id": "l2eju4pe0z",
+      "from": "c27cy9v71l",
+      "to": "c2e8skj58o",
+      "label": ""
+    },
+    {
+      "id": "l2m6882o9o",
+      "from": "c1auqe8bmu",
+      "to": "c2d0aqrv2r",
+      "label": ""
+    },
+    {
+      "id": "l2mau9pv2n",
+      "from": "c1b67ph8ii",
+      "to": "c2dnftq6g3",
+      "label": ""
+    },
+    {
+      "id": "l4l67vl9q0",
+      "from": "c27je1e5va",
+      "to": "c4imf5ox5b",
+      "label": ""
+    },
+    {
+      "id": "l4l7mvl9xs",
+      "from": "c27je1e5va",
+      "to": "c4j1gz9q2e",
+      "label": ""
+    },
+    {
+      "id": "l4l8ynudq2",
+      "from": "c27je1e5va",
+      "to": "c4jfjwiuzi",
+      "label": ""
+    },
+    {
+      "id": "l4lahj3bjj",
+      "from": "c27je1e5va",
+      "to": "c4kekzwcx0",
+      "label": ""
+    },
+    {
+      "id": "l4m0yf2rrv",
+      "from": "cr2kvwz3o3",
+      "to": "c4imf5ox5b",
+      "label": ""
+    },
+    {
+      "id": "l4mck38boi",
+      "from": "crdbcoq38y",
+      "to": "c4jfjwiuzi",
+      "label": ""
+    },
+    {
+      "id": "l4pzakj3fw",
+      "from": "cts27ju68c",
+      "to": "c4j1gz9q2e",
+      "label": ""
+    },
+    {
+      "id": "l4q49wadcn",
+      "from": "cuhcxao1er",
+      "to": "c4j1gz9q2e",
+      "label": ""
+    },
+    {
+      "id": "lr834i15uq",
+      "from": "cqn5xj0r4x",
+      "to": "cqt2iv9pzp",
+      "label": ""
+    },
+    {
+      "id": "lr84e9ibdv",
+      "from": "cqn5xj0r4x",
+      "to": "cr2c1l8cpp",
+      "label": ""
+    },
+    {
+      "id": "lr85lcydb1",
+      "from": "cqn5xj0r4x",
+      "to": "cr10ifihab",
+      "label": ""
+    },
+    {
+      "id": "lr86g7q0n7",
+      "from": "cqn5xj0r4x",
+      "to": "cr1g2h2d9g",
+      "label": ""
+    },
+    {
+      "id": "lsymkv2ff4",
+      "from": "cr10ifihab",
+      "to": "csydzwc4gw",
+      "label": ""
+    },
+    {
+      "id": "lsyno6xv4f",
+      "from": "cr10ifihab",
+      "to": "csykciruds",
+      "label": ""
+    },
+    {
+      "id": "lt96tx01bs",
+      "from": "cqt2iv9pzp",
+      "to": "ct93t3ry40",
+      "label": ""
+    },
+    {
+      "id": "ltdco8jeeq",
+      "from": "csydzwc4gw",
+      "to": "ctdah71f3s",
+      "label": ""
+    },
+    {
+      "id": "ltm4phrf6y",
+      "from": "csykciruds",
+      "to": "ctm2orw19z",
+      "label": ""
+    },
+    {
+      "id": "l58mxxlies",
+      "from": "cr1g2h2d9g",
+      "to": "c25r50mibj",
+      "label": ""
+    },
+    {
+      "id": "l5aeqpaahh",
+      "from": "c25r50mibj",
+      "to": "c5accki6kq",
+      "label": ""
+    },
+    {
+      "id": "l5b2g27a2d",
+      "from": "c25r50mibj",
+      "to": "c5aypzksir",
+      "label": ""
+    },
+    {
+      "id": "l5dy2p2o7d",
+      "from": "c25r50mibj",
+      "to": "c5dupdrf8r",
+      "label": ""
+    },
+    {
+      "id": "l5hhnp47f6",
+      "from": "c25r50mibj",
+      "to": "c5fy5h9dzp",
+      "label": ""
+    },
+    {
+      "id": "l5inndgh5o",
+      "from": "cr2c1l8cpp",
+      "to": "c5ik58na0y",
+      "label": ""
+    },
+    {
+      "id": "l5v756bmt6",
+      "from": "c5ik58na0y",
+      "to": "c5v46xyjs6",
+      "label": ""
+    },
+    {
+      "id": "l88c6amw3a",
+      "from": "cqn5xj0r4x",
+      "to": "c8862yjn3g",
+      "label": ""
+    },
+    {
+      "id": "l88c6j7oiz",
+      "from": "cqn5xj0r4x",
+      "to": "c8862y27du",
+      "label": ""
+    },
+    {
+      "id": "l88c6penfo",
+      "from": "cqn5xj0r4x",
+      "to": "c8862y2i1u",
+      "label": ""
+    },
+    {
+      "id": "l88c6xwad2",
+      "from": "csykciruds",
+      "to": "c8862ywz9z",
+      "label": ""
+    },
+    {
+      "id": "l88c74rlsm",
+      "from": "c5ik58na0y",
+      "to": "c8862yytwh",
+      "label": ""
+    },
+    {
+      "id": "l8roc78esm",
+      "from": "csydzwc4gw",
+      "to": "c4kekzwcx0",
+      "label": ""
+    },
+    {
+      "id": "l8rsxqlsse",
+      "from": "csykciruds",
+      "to": "c4j1gz9q2e",
+      "label": ""
+    },
+    {
+      "id": "l8vwzj2q02",
+      "from": "c8862yytwh",
+      "to": "c4imf5ox5b",
+      "label": ""
+    },
+    {
+      "id": "l8wjvzajwc",
+      "from": "c5v46xyjs6",
+      "to": "c4j1gz9q2e",
+      "label": ""
+    },
+    {
+      "id": "l90ggjumkb",
+      "from": "c5aypzksir",
+      "to": "c4kekzwcx0",
+      "label": ""
+    },
+    {
+      "id": "l90k9ukkvv",
+      "from": "c5accki6kq",
+      "to": "c4jfjwiuzi",
+      "label": ""
+    },
+    {
+      "id": "l910eodo8b",
+      "from": "c5fy5h9dzp",
+      "to": "c4jfjwiuzi",
+      "label": ""
+    },
+    {
+      "id": "l939t7fw8z",
+      "from": "cs92wnwmwh",
+      "to": "c4imf5ox5b",
+      "label": ""
+    },
+    {
+      "id": "l942r198di",
+      "from": "csj5945ygt",
+      "to": "c4imf5ox5b",
+      "label": ""
+    },
+    {
+      "id": "l94qu68net",
+      "from": "c5dupdrf8r",
+      "to": "c4j1gz9q2e",
+      "label": ""
+    },
+    {
+      "id": "l4c4ut3mni",
+      "from": "c4a1ct32fi",
+      "to": "c4907xwicw",
+      "label": ""
+    },
+    {
+      "id": "l4c669v0n5",
+      "from": "c4a66qrfch",
+      "to": "c4907xwicw",
+      "label": ""
+    },
+    {
+      "id": "l4c7fdxk9j",
+      "from": "c4adlfjrns",
+      "to": "c4907xwicw",
+      "label": ""
+    },
+    {
+      "id": "l4c8xx7p5b",
+      "from": "c4akv2ai5h",
+      "to": "c4907xwicw",
+      "label": ""
+    },
+    {
+      "id": "l4g8yy0tz5",
+      "from": "c4fwzsq8bh",
+      "to": "c4eye5odwj",
+      "label": ""
+    },
+    {
+      "id": "l4ga9zu5s8",
+      "from": "c4g63lshl5",
+      "to": "c4eye5odwj",
+      "label": ""
+    },
+    {
+      "id": "l4ie0iegug",
+      "from": "c4hwwbkuv9",
+      "to": "c4hp0x908x",
+      "label": ""
+    },
+    {
+      "id": "l4ifjrwhaz",
+      "from": "c4i77mtgrb",
+      "to": "c4hp0x908x",
+      "label": ""
+    },
+    {
+      "id": "l4l1r32lcv",
+      "from": "c4907xwicw",
+      "to": "c4ksqpbv1s",
+      "label": ""
+    },
+    {
+      "id": "l4l386ca65",
+      "from": "c4eye5odwj",
+      "to": "c4ksqpbv1s",
+      "label": ""
+    },
+    {
+      "id": "l4l51ktp8j",
+      "from": "c4hp0x908x",
+      "to": "c4ksqpbv1s",
+      "label": ""
+    },
+    {
+      "id": "l4l6uhweis",
+      "from": "c4j1mkd9h3",
+      "to": "c4ksqpbv1s",
+      "label": ""
+    },
+    {
+      "id": "l550zf13eu",
+      "from": "c54y5ttl29",
+      "to": "c4a1ct32fi",
+      "label": ""
+    },
+    {
+      "id": "l55dkk5k0l",
+      "from": "c559wstpuh",
+      "to": "c4a1ct32fi",
+      "label": ""
+    },
+    {
+      "id": "l566n168ya",
+      "from": "cxhxbs85op",
+      "to": "c54y5ttl29",
+      "label": ""
+    },
+    {
+      "id": "l58oslx9vb",
+      "from": "cxhxbsduk1",
+      "to": "c54y5ttl29",
+      "label": ""
+    }
+  ],
+  "view": {
+    "x": 169.40425611526462,
+    "y": -572.465029236321,
+    "zoom": 0.4441712008627185
+  }
+}
