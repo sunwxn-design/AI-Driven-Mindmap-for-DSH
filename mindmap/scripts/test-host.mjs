@@ -57,8 +57,29 @@ eq('patched fields', [cardA.title, cardA.color, cardA.x], ['A2', 'rose', 400])
 const missing = await tool.execute({ action: 'update_card', card_id: 'nope', title: 'x' })
 check('missing card refused', missing.ok === false)
 
+// 4b. session link on a card, and reading the linked transcript
+const withLink = await tool.execute({ action: 'update_card', card_id: a, session_id: 'session-abc', session_title: 'Earlier chat', session_workspace: 'w1' })
+const cardLinked = withLink.cards.find(c => c.id === a)
+eq('session link fields', [cardLinked.sessionId, cardLinked.sessionTitle, cardLinked.sessionWorkspace], ['session-abc', 'Earlier chat', 'w1'])
+const afterLinkRead = await tool.execute({ action: 'read' })
+check('read shows the link', afterLinkRead.summary.includes('session-abc') && afterLinkRead.summary.includes('Earlier chat'), afterLinkRead.summary)
+let readCall
+store.readSession = async (id, max) => { readCall = [id, max]; return { ok: true, text: 'TRANSCRIPT ' + id } }
+const linkedRead = await tool.execute({ action: 'read_session', card_id: a, max_chars: 4000 })
+check('read_session ok', linkedRead.ok === true && linkedRead.summary === 'TRANSCRIPT session-abc', linkedRead.summary)
+eq('read_session passes id and budget', readCall, ['session-abc', 4000])
+const noLinkRead = await tool.execute({ action: 'read_session', card_id: b })
+check('read_session without link refused', noLinkRead.ok === false, noLinkRead.summary)
+const linkedByB = await tool.execute({ action: 'update_card', card_id: b, session_id: 'session-xyz' })
+check('link by id only', linkedByB.cards.find(c => c.id === b).sessionId === 'session-xyz')
+store.readSession = async () => ({ ok: false, error: 'session missing' })
+const deadRead = await tool.execute({ action: 'read_session', card_id: b })
+check('read_session reports failure', deadRead.ok === false && deadRead.summary === 'session missing')
+const clearedLink = await tool.execute({ action: 'update_card', card_id: b, session_id: '' })
+check('empty session_id clears link', clearedLink.cards.find(c => c.id === b).sessionId === '')
+
 // 5. revision climbs on edits, not on reads
-const before = patched.revision
+const before = (await tool.execute({ action: 'read' })).revision
 const readAgain = await tool.execute({ action: 'read' })
 eq('read keeps revision', readAgain.revision, before)
 
@@ -75,6 +96,7 @@ const reloaded = createStore({ dir })
 const afterReload = await toolDefinition(reloaded).execute({ action: 'read' })
 eq('reload keeps cards', afterReload.cards.length, 2)
 eq('reload keeps revision', afterReload.revision >= 3, true)
+eq('reload keeps session link', afterReload.cards.find(c => c.id === a).sessionId, 'session-abc')
 
 // 8. map name fallback and named maps
 const named = await tool.execute({ action: 'add_cards', map: 'study', cards: [{ title: 'only' }] })
@@ -93,6 +115,16 @@ const ctx = {
     register: options => { routes.set(options.path, options); return () => {} },
     getOrigin: () => 'http://127.0.0.1:1234',
   },
+  get: name => name === 'sessionQuery' ? {
+    readSurface: async id => ({
+      events: [
+        { type: 'user/message', data: { role: 'user', content: [{ type: 'text', text: 'Hello from session ' + id }] } },
+        { type: 'assistant/message', data: { message: { role: 'assistant', content: [{ type: 'text', text: 'Here is the answer' }, { type: 'tool_use', name: 'x' }] } } },
+        { type: 'tool/result', data: {} },
+        { type: 'system/message', data: { content: [{ type: 'text', text: 'ignore me' }] } },
+      ],
+    }),
+  } : undefined,
   effect: fn => fn(),
 }
 apply(ctx)
@@ -145,6 +177,15 @@ check('create_map listed', made.json.maps.includes('brandnew'), made.json.maps)
 
 const hostileOp = await callOp('POST', JSON.stringify({ map: '../evil', op: { type: 'clear' } }))
 eq('hostile map refused', hostileOp.status, 400)
+
+// read_session against a linked card, through the injected sessionQuery service
+await callOp('POST', JSON.stringify({ map: 'study', op: { type: 'upsert_card', card: { id: 'x1', sessionLink: { id: 'session-abc', title: 'Earlier chat', workspaceId: 'w1' } } } }))
+const liveTool = registered.find(def => def.name === 'mindmap')
+const transcript = await liveTool.execute({ action: 'read_session', map: 'study', card_id: 'x1' })
+check('read_session returns the transcript', transcript.ok === true && transcript.summary.includes('Hello from session session-abc') && transcript.summary.includes('Here is the answer'), transcript.summary)
+check('read_session skips system and tool lines', !transcript.summary.includes('ignore me'), transcript.summary)
+const unlinkedRead = await liveTool.execute({ action: 'read_session', map: 'study', card_id: 'x2' })
+check('read_session needs a link', unlinkedRead.ok === false, unlinkedRead.summary)
 
 const badBody = await callOp('POST', 'not json')
 eq('bad body status', badBody.status, 400)

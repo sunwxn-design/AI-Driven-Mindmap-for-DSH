@@ -128,6 +128,16 @@ window.__ModuleLoader__.load({
 .mm-primary{background:var(--mm-brand);border-color:transparent;color:#fff}
 .mm-primary:hover{background:var(--mm-brand);opacity:.92;color:#fff}
 .mm-danger{color:var(--mm-danger)}
+.mm-return{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2,rgba(127,127,127,.28));background:var(--dsw-alias-bg-layer-1,transparent);color:var(--dsw-alias-label-primary,#1f2328);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.mm-return:hover{background:var(--dsw-alias-interactive-bg-hover,rgba(127,127,127,.14))}
+.mm-panel{display:flex;flex-direction:column;flex:1;min-height:0}
+.mm-panel>.mm-root{flex:1;min-height:0}
+.mm-session{position:absolute;left:-6px;top:-10px;max-width:180px;height:18px;padding:0 7px;border-radius:9px;border:1px solid var(--mm-brand);background:var(--mm-card-chip);color:var(--mm-brand);font:inherit;font-size:10px;line-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.mm-session-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mm-session-row .mm-select{flex:1;min-width:0;max-width:none}
+.mm-session-chip{flex:1;min-width:0;max-width:100%;height:26px;padding:0 9px;border-radius:7px;border:1px solid var(--mm-brand);background:transparent;color:var(--mm-brand);font:inherit;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;text-align:left}
+.mm-session-chip:hover{background:var(--mm-hover)}
+.mm-session-note{font-size:11px;color:var(--mm-faint)}
 `
 
 
@@ -174,6 +184,7 @@ window.__ModuleLoader__.load({
     const SNAP_KEY = 'dsh.mindmap.snap'
     const SIZE_KEY = 'dsh.mindmap.size'
     const BIG_KEY = 'dsh.mindmap.big'
+    const MAP_KEY = 'dsh.mindmap.map'
 
     /** Title/body pixel pairs the size picker offers. */
     const SIZE_STEPS = [[11, 10], [13, 12], [16, 14], [19, 16]]
@@ -280,11 +291,86 @@ window.__ModuleLoader__.load({
     /** The bound translator; apply() replaces it once the context exists. */
     let translate = key => key
 
-    /** The right-sidebar tab body: one mind map, cards and links, live. */
-    function MindmapBody() {
+    /** The id shared by the left-sidebar entry and the full-page main panel it opens. */
+    const MAIN_PANEL_ID = 'mindmap'
+
+    /** Session picking, jumping, and panel leaving, wired by apply() from the client context. */
+    let sessionBridge = null
+
+    /** After a jump from a card's session link, the one session that shows a "back to the mind map" control. */
+    const returnGate = (() => {
+      let target = null
+      const listeners = new Set()
+      return {
+        get: () => target,
+        set: (value) => {
+          if (target === value) return
+          target = value
+          for (const listener of [...listeners]) {
+            try { listener() } catch { /* one listener's failure must not block the rest */ }
+          }
+        },
+        subscribe: (listener) => {
+          listeners.add(listener)
+          return () => { listeners.delete(listener) }
+        },
+      }
+    })()
+
+    /** Whether one session id is the one a mind-map link just opened. */
+    function matchesReturn(sessionId, target) {
+      return typeof sessionId === 'string' && target === sessionId
+    }
+
+    /** Leave the linked session and open the full-page mind map again. */
+    function returnToMindMap() {
+      returnGate.set(null)
+      if (sessionBridge !== null) sessionBridge.openPanel()
+    }
+
+    /**
+     * Workspaces and the sessions inside them, ready for the two pickers.
+     * Only names are exposed: labels are the session titles.
+     * @param {any} sessions - the client sessions service.
+     * @param {any} workspaces - the client workspaces service.
+     * @returns {{ id: string, title: string, sessions: { id: string, title: string }[] }[]} picker options.
+     */
+    function readLinkOptions(sessions, workspaces) {
+      try {
+        if (!sessions || !workspaces) return []
+        const sessionState = sessions.list.getSnapshot()
+        const workspaceState = workspaces.list.getSnapshot()
+        const byId = sessionState && sessionState.byId ? sessionState.byId : {}
+        const items = workspaceState && Array.isArray(workspaceState.items) ? workspaceState.items : []
+        return items.map(workspace => ({
+          id: String(workspace.workspaceId),
+          title: typeof workspace.title === 'string' && workspace.title.length > 0
+            ? workspace.title
+            : String(workspace.path || workspace.workspaceId),
+          sessions: (workspace.sessionIds || [])
+            .map(id => byId[id])
+            .filter(summary => summary !== undefined)
+            .map(summary => ({
+              id: String(summary.id),
+              title: typeof summary.title === 'string' && summary.title.length > 0
+                ? summary.title
+                : String(summary.displayTitle || summary.id),
+            })),
+        })).filter(workspace => workspace.sessions.length > 0)
+      } catch {
+        return []
+      }
+    }
+
+    /** The right-sidebar tab body (or the full-page panel body): one mind map, cards and links, live. */
+    function MindmapBody(props) {
+      const asPanel = props !== undefined && props !== null && props.panel === true
       const [doc, setDoc] = React.useState(null)
       const [maps, setMaps] = React.useState(['main'])
-      const [map, setMap] = React.useState('main')
+      const [map, setMap] = React.useState(() => {
+        const stored = readPref(MAP_KEY, 'main')
+        return MAP_NAME.test(stored) ? stored : 'main'
+      })
       const [view, setView] = React.useState({ x: 0, y: 0, zoom: 1 })
       const [selection, setSelection] = React.useState([])
       const [hoverEdge, setHoverEdge] = React.useState(null)
@@ -300,6 +386,8 @@ window.__ModuleLoader__.load({
       })
       const [bigMode, setBigMode] = React.useState(readPref(BIG_KEY, 'off') === 'on')
       const [expanded, setExpanded] = React.useState([])
+      const [linkOptions, setLinkOptions] = React.useState(() => sessionBridge === null ? [] : sessionBridge.options())
+      const [linkPicker, setLinkPicker] = React.useState(null)
       const [status, setStatus] = React.useState('loading')
       const [, bump] = React.useState(0)
 
@@ -494,6 +582,92 @@ window.__ModuleLoader__.load({
         canvas.addEventListener('wheel', onWheel, { passive: false })
         return () => canvas.removeEventListener('wheel', onWheel)
       }, [])
+
+      // Workspace and session lists come from the client services; keep the
+      // session picker options fresh while the board stays open.
+      React.useEffect(() => {
+        if (sessionBridge === null) return undefined
+        setLinkOptions(sessionBridge.options())
+        return sessionBridge.subscribe(() => {
+          setLinkOptions(sessionBridge.options())
+        })
+      }, [])
+
+      // Closing the editor drops a half-made picker choice too.
+      React.useEffect(() => {
+        if (editing === null) setLinkPicker(null)
+      }, [editing])
+
+      // Remember the last map this browser was looking at: the next open of the
+      // board (tab, full-page panel, or after returning from a linked session)
+      // lands on that map instead of falling back to "main".
+      React.useEffect(() => {
+        writePref(MAP_KEY, map)
+      }, [map])
+
+      /** Open the picker, seeded from the card's current link when it has one. */
+      function openLinkPicker(link) {
+        const options = sessionBridge === null ? linkOptions : sessionBridge.options()
+        setLinkOptions(options)
+        let workspaceId = link !== null && link !== undefined && typeof link.workspaceId === 'string' ? link.workspaceId : ''
+        let sessionId = link !== null && link !== undefined && typeof link.id === 'string' ? link.id : ''
+        if (!options.some(workspace => workspace.id === workspaceId)) {
+          workspaceId = options.length > 0 ? options[0].id : ''
+        }
+        const workspace = options.find(candidate => candidate.id === workspaceId)
+        if (sessionId.length === 0 || workspace === undefined || !workspace.sessions.some(session => session.id === sessionId)) {
+          sessionId = workspace !== undefined && workspace.sessions.length > 0 ? workspace.sessions[0].id : ''
+        }
+        setLinkPicker({ workspaceId, sessionId })
+      }
+
+      /** Put one link (or none) on the card being edited; existing cards save at once. */
+      function applyLink(link) {
+        const draft = editing
+        if (draft === null) return
+        setLinkPicker(null)
+        setEditing({ ...draft, sessionLink: link })
+        if (!draft.isNew && typeof draft.id === 'string') {
+          const current = docRef.current
+          if (current === null) return
+          pushHistory()
+          const cards = current.cards.map(card => card.id === draft.id ? { ...card, sessionLink: link } : card)
+          applyBoard(cards, current.links)
+          void send({ type: 'upsert_card', card: { id: draft.id, sessionLink: link } }).catch(() => {})
+        }
+      }
+
+      /** Link the chosen session from the picker to the card. */
+      function confirmLink() {
+        if (linkPicker === null) return
+        const options = sessionBridge === null ? linkOptions : sessionBridge.options()
+        const workspace = options.find(candidate => candidate.id === linkPicker.workspaceId)
+        const session = workspace === undefined
+          ? undefined
+          : workspace.sessions.find(candidate => candidate.id === linkPicker.sessionId)
+        if (workspace === undefined || session === undefined) {
+          setLinkPicker(null)
+          return
+        }
+        applyLink({ id: session.id, title: session.title, workspaceId: workspace.id })
+      }
+
+      /** The linked session's current name, falling back to the title stored with the link. */
+      function linkedSessionTitle(link) {
+        if (link === null || link === undefined) return ''
+        for (const workspace of linkOptions) {
+          for (const session of workspace.sessions) {
+            if (session.id === link.id) return session.title
+          }
+        }
+        return typeof link.title === 'string' && link.title.length > 0 ? link.title : link.id
+      }
+
+      /** Leave the board for a linked conversation. */
+      function jumpToSession(sessionId) {
+        setEditing(null)
+        if (sessionBridge !== null) sessionBridge.jump(sessionId)
+      }
 
       /** Dark is the default; the choice is remembered. */
       function toggleTheme() {
@@ -759,7 +933,7 @@ window.__ModuleLoader__.load({
 
       /** Open the editor on a brand-new card at one world point. */
       function newCardAt(x, y) {
-        setEditing({ isNew: true, id: null, title: '', content: '', color: 'slate', x, y })
+        setEditing({ isNew: true, id: null, title: '', content: '', color: 'slate', x, y, sessionLink: null })
       }
 
       /** Place a new card in the middle of what the user can see. */
@@ -818,7 +992,12 @@ window.__ModuleLoader__.load({
         if (draft === null) return
         setEditing(null)
         pushHistory()
-        const card = { title: draft.title, content: draft.content, color: draft.color }
+        const card = {
+          title: draft.title,
+          content: draft.content,
+          color: draft.color,
+          sessionLink: draft.sessionLink === undefined ? null : draft.sessionLink,
+        }
         if (draft.isNew) {
           card.x = draft.x
           card.y = draft.y
@@ -972,7 +1151,14 @@ window.__ModuleLoader__.load({
           onPointerDown: event => onCardDown(event, card),
           onDoubleClick: event => {
             event.stopPropagation()
-            setEditing({ isNew: false, id: card.id, title: card.title, content: card.content, color: card.color })
+            setEditing({
+              isNew: false,
+              id: card.id,
+              title: card.title,
+              content: card.content,
+              color: card.color,
+              sessionLink: card.sessionLink === undefined ? null : card.sessionLink,
+            })
           },
         },
         h('button', {
@@ -986,6 +1172,18 @@ window.__ModuleLoader__.load({
             void send({ type: 'delete_card', id: card.id }).catch(() => {})
           },
         }, '×'),
+        card.sessionLink
+          ? h('button', {
+              type: 'button',
+              className: 'mm-session',
+              title: translate('openSession') + ': ' + linkedSessionTitle(card.sessionLink),
+              onPointerDown: event => event.stopPropagation(),
+              onClick: event => {
+                event.stopPropagation()
+                jumpToSession(card.sessionLink.id)
+              },
+            }, '↗ ' + linkedSessionTitle(card.sessionLink))
+          : null,
         h('div', { className: 'mm-card-title' }, card.title.length > 0 ? card.title : translate('untitled')),
         h('div', { className: bodyClass }, card.content.length > 0 ? card.content : translate('noContent')),
         h('div', {
@@ -1033,6 +1231,57 @@ window.__ModuleLoader__.load({
             'aria-label': key,
             onClick: () => setEditing({ ...draft, color: key }),
           }))),
+          h('div', { className: 'mm-session-row' },
+            linkPicker === null
+              ? (draft.sessionLink
+                ? [
+                    h('button', {
+                      key: 'chip',
+                      type: 'button',
+                      className: 'mm-session-chip',
+                      title: translate('openSession'),
+                      onClick: () => jumpToSession(draft.sessionLink.id),
+                    }, '↗ ' + linkedSessionTitle(draft.sessionLink)),
+                    h('button', { key: 'change', type: 'button', className: 'mm-btn', onClick: () => openLinkPicker(draft.sessionLink) }, translate('change')),
+                    h('button', { key: 'unlink', type: 'button', className: 'mm-btn', onClick: () => applyLink(null) }, translate('unlink')),
+                  ]
+                : h('button', { type: 'button', className: 'mm-btn', onClick: () => openLinkPicker(null) }, translate('linkSession')))
+              : (function renderPicker() {
+                  if (linkOptions.length === 0) {
+                    return h('span', { key: 'none', className: 'mm-session-note' }, translate('noSessions'))
+                  }
+                  const workspace = linkOptions.find(candidate => candidate.id === linkPicker.workspaceId)
+                  return [
+                    h('select', {
+                      key: 'workspace',
+                      className: 'mm-select',
+                      value: linkPicker.workspaceId,
+                      title: translate('workspace'),
+                      onChange: event => {
+                        const next = linkOptions.find(candidate => candidate.id === event.target.value)
+                        setLinkPicker({
+                          workspaceId: event.target.value,
+                          sessionId: next !== undefined && next.sessions.length > 0 ? next.sessions[0].id : '',
+                        })
+                      },
+                    }, linkOptions.map(candidate => h('option', { key: candidate.id, value: candidate.id }, candidate.title))),
+                    h('select', {
+                      key: 'session',
+                      className: 'mm-select',
+                      value: linkPicker.sessionId,
+                      title: translate('session'),
+                      onChange: event => setLinkPicker({ workspaceId: linkPicker.workspaceId, sessionId: event.target.value }),
+                    }, (workspace === undefined ? [] : workspace.sessions).map(session => h('option', { key: session.id, value: session.id }, session.title))),
+                    h('button', {
+                      key: 'confirm',
+                      type: 'button',
+                      className: 'mm-btn mm-primary',
+                      disabled: workspace === undefined || linkPicker.sessionId.length === 0,
+                      onClick: confirmLink,
+                    }, translate('confirm')),
+                    h('button', { key: 'cancel', type: 'button', className: 'mm-btn', onClick: () => setLinkPicker(null) }, translate('cancel')),
+                  ]
+                })()),
           h('div', { className: 'mm-form-actions' },
             draft.isNew ? null : h('button', {
               type: 'button',
@@ -1206,6 +1455,14 @@ window.__ModuleLoader__.load({
         },
       },
       h('div', { className: 'mm-bar' },
+        asPanel && sessionBridge !== null
+          ? h('button', {
+              type: 'button',
+              className: 'mm-btn',
+              title: translate('back'),
+              onClick: () => sessionBridge.closePanel(),
+            }, '← ' + translate('back'))
+          : null,
         h('select', {
           className: 'mm-select',
           value: map,
@@ -1281,16 +1538,38 @@ window.__ModuleLoader__.load({
       creating === null ? null : renderMapDialog())
     }
 
-    /** The guide card's glyph: one node branching to two. */
-    function MindmapIcon() {
+    /** The full-page panel opened from the left sidebar's panel list. */
+    function MindmapPanel() {
+      return h('div', { className: 'mm-panel' }, h(MindmapBody, { panel: true }))
+    }
+
+    /** Header action shown only in a session a mind-map session link just opened. */
+    function ReturnToMindmapAction(props) {
+      const sessionId = props !== undefined && props !== null && props.ownerSessionId !== undefined
+        ? props.ownerSessionId
+        : (props !== undefined && props !== null ? props.sessionId : undefined)
+      const [target, setTarget] = React.useState(() => returnGate.get())
+      React.useEffect(() => returnGate.subscribe(() => setTarget(returnGate.get())), [])
+      if (!matchesReturn(sessionId, target)) return null
+      return h('button', {
+        type: 'button',
+        className: 'mm-return',
+        title: translate('returnToMap'),
+        onClick: () => { returnToMindMap() },
+      }, '← ' + translate('returnToMap'))
+    }
+
+    /** The guide card's glyph (also the left-sidebar panel icon, sized by its props). */
+    function MindmapIcon(props) {
+      const size = props !== undefined && props !== null && Number.isFinite(props.size) ? props.size : 16
       const box = (x, y) => h('rect', {
         x, y, width: 6, height: 6, rx: 1.5,
         fill: 'none', stroke: 'currentColor', strokeWidth: 1.6,
       })
       return h('svg', {
         viewBox: '0 0 24 24',
-        width: 16,
-        height: 16,
+        width: size,
+        height: size,
         'aria-hidden': 'true',
         style: { display: 'block', flex: 'none' },
       },
@@ -1335,6 +1614,16 @@ window.__ModuleLoader__.load({
         redo: '重做',
         mapNameInvalid: '名称只能含字母、数字、点、下划线、连字符',
         mapExists: '这张地图已存在',
+        linkSession: '链接到会话',
+        change: '更改',
+        unlink: '解除链接',
+        confirm: '确定',
+        openSession: '跳转到会话',
+        session: '会话',
+        workspace: '工作区',
+        noSessions: '没有可选的会话',
+        back: '返回会话',
+        returnToMap: '返回脑图',
         editCard: '编辑卡片',
         titlePlaceholder: '标题',
         contentPlaceholder: '内容',
@@ -1375,6 +1664,16 @@ window.__ModuleLoader__.load({
         redo: 'Redo',
         mapNameInvalid: 'Use letters, digits, dot, underscore or hyphen only',
         mapExists: 'That map already exists',
+        linkSession: 'Link to session',
+        change: 'Change',
+        unlink: 'Unlink',
+        confirm: 'OK',
+        openSession: 'Open session',
+        session: 'Session',
+        workspace: 'Workspace',
+        noSessions: 'No sessions available',
+        back: 'Back to chat',
+        returnToMap: 'Back to mind map',
         editCard: 'Edit card',
         titlePlaceholder: 'Title',
         contentPlaceholder: 'Content',
@@ -1392,12 +1691,70 @@ window.__ModuleLoader__.load({
     ensureStyle()
 
     return {
-      inject: ['slots', 'locale', 'sidebarRightTabs'],
-      __test: { snapMove, distributeAxis },
+      inject: ['slots', 'locale', 'sidebarRightTabs', 'layout'],
+      __test: { snapMove, distributeAxis, readLinkOptions, matchesReturn, returnGate, returnToMindMap },
       apply(ctx) {
         ensureStyle()
         const t = ctx.locale.bind('mindmap')
         translate = t
+        const readService = name => {
+          try {
+            if (typeof ctx.get === 'function') return ctx.get(name)
+          } catch {
+            // A missing service just leaves the session picker empty.
+          }
+          return undefined
+        }
+        const sessionsService = readService('sessions')
+        const workspacesService = readService('workspaces')
+        const uiWorkspaceService = readService('uiWorkspace')
+        const layoutService = readService('layout') || ctx.layout
+        sessionBridge = {
+          options: () => readLinkOptions(sessionsService, workspacesService),
+          subscribe: (listener) => {
+            const offs = []
+            for (const service of [sessionsService, workspacesService]) {
+              try {
+                if (service && service.list && typeof service.list.subscribe === 'function') {
+                  const off = service.list.subscribe(listener)
+                  if (typeof off === 'function') offs.push(off)
+                }
+              } catch {
+                // An unreadable list leaves the picker on its last snapshot.
+              }
+            }
+            return () => {
+              for (const off of offs) {
+                try { off() } catch { /* already released */ }
+              }
+            }
+          },
+          jump: (sessionId) => {
+            returnGate.set(sessionId)
+            try {
+              if (layoutService && layoutService.panelInfo
+                && layoutService.panelInfo.getSnapshot().activePanelId === MAIN_PANEL_ID) {
+                layoutService.selectPanel(null)
+              }
+            } catch { /* stays on the panel when the layout refuses */ }
+            try {
+              if (uiWorkspaceService && typeof uiWorkspaceService.openSession === 'function') {
+                uiWorkspaceService.openSession(sessionId)
+              }
+            } catch { /* an unknown session just does not open */ }
+          },
+          closePanel: () => {
+            try {
+              if (layoutService && typeof layoutService.selectPanel === 'function') layoutService.selectPanel(null)
+            } catch { /* nothing to leave */ }
+          },
+          openPanel: () => {
+            try {
+              if (layoutService && typeof layoutService.selectPanel === 'function') layoutService.selectPanel(MAIN_PANEL_ID)
+            } catch { /* the full-page panel is unavailable */ }
+          },
+        }
+        ctx.effect(() => () => { sessionBridge = null; returnGate.set(null) }, 'mindmap: session bridge')
         ctx.effect(() => ctx.locale.register('mindmap', DICTIONARY), 'mindmap: dictionary')
         ctx.effect(() => ctx.sidebarRightTabs.register({
           id: '@local/mindmap',
@@ -1416,6 +1773,29 @@ window.__ModuleLoader__.load({
           key: '@local/mindmap',
           locale: 'mindmap',
         }, MindmapBody)), 'mindmap: tab body')
+        // A full-page panel opened from the left sidebar's panel list (Plugins,
+        // Scheduled tasks, …), sharing the same board and store as the tab.
+        ctx.effect(() => ctx.slots.inject('main', () => ctx.slots.register({
+          name: 'main',
+          key: MAIN_PANEL_ID,
+          locale: 'mindmap',
+        }, MindmapPanel)), 'mindmap: main panel')
+        ctx.effect(() => ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+          name: 'sidebar.panellist',
+          id: MAIN_PANEL_ID,
+          order: 20,
+          locale: 'mindmap',
+          label: () => t('title'),
+        }, MindmapIcon)), 'mindmap: sidebar entry')
+        // A session reached from a card's link shows a "back to mind map" button
+        // at the left of its header; normally opened sessions render nothing.
+        ctx.effect(() => ctx.slots.inject('conversation.session.header.actions', () => ctx.slots.register({
+          name: 'conversation.session.header.actions',
+          id: 'mindmap-return',
+          order: -10,
+          locale: 'mindmap',
+          inject: sessionId => ({ ownerSessionId: sessionId }),
+        }, ReturnToMindmapAction)), 'mindmap: return action')
       },
     }
   },

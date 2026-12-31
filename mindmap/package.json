@@ -1,9 +1,9 @@
 {
   "name": "@local/mindmap",
-  "version": "1.5.0",
+  "version": "1.6.1",
   "private": true,
   "type": "module",
-  "description": "Mind map board in the right sidebar: dark by default, adjustable font size, big-text mode, cards with links, marquee selection, undo, snapping guides, align/distribute and multiple maps, shared live with the agent.",
+  "description": "Mind map board in the right sidebar and as a full-page panel: cards with links, session links that open and can be read by the agent, colours, marquee selection, undo, snapping, align/distribute, multiple maps, shared live with the agent.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

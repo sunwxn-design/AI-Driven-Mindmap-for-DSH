@@ -4,7 +4,7 @@
 
 ## 里面有什么
 
-- `mindmap/`：插件本体 `@local/mindmap`（宿主的 `mindmap` 工具 + 右侧边栏看板，含深浅主题、字号、大字模式、框选、撤销、吸附、均匀排列、多地图）
+- `mindmap/`：插件本体 `@local/mindmap`（宿主的 `mindmap` 工具 + 右侧边栏看板 + 左侧全屏入口，含深浅主题、字号、大字模式、框选、撤销、吸附、均匀排列、多地图、卡片↔会话链接）
 - `mindmap/maps/`：随包分享的脑图（main、map-1），安装时导入
 - `mindmap/scripts/`：自测与验收脚本
 
@@ -22,7 +22,7 @@
    ```
    脑图会进入 `$DSH_HOME/mindmaps`（默认 `~/.dsh/mindmaps`，Windows 是 `%USERPROFILE%\.dsh\mindmaps`）。**不会覆盖同名的已有脑图**：遇到重名会改名成 `xxx-shared.json`。想强制覆盖加 `--overwrite-maps`。
    没有 node 的话，手工把 `mindmap/maps/` 里的 `main.json`、`map-1.json` 复制到 `$DSH_HOME/mindmaps/` 也行（同名就换个名字，比如 `main-shared.json`）。
-4. **让用户重载/重启 DSH**，然后看右侧边栏的 **+**（指南页）里的「脑图」卡片；点开就是看板。Agent 侧的工具叫 `mindmap`。
+4. **让用户重载/重启 DSH**，然后看右侧边栏的 **+**（指南页）里的「脑图」卡片，或左侧面板列表里的「脑图」（全屏）；点开就是看板。Agent 侧的工具叫 `mindmap`（支持 `read_session` 读卡片链接的会话）。
 5. **验收**（可选）：
    ```bash
    node <包目录>/mindmap/scripts/verify-live.mjs http://127.0.0.1:<DSH 的 Web 端口>
